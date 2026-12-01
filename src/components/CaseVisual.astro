@@ -1,0 +1,475 @@
+---
+// One illustration per case study, drawn from the project's own documentation
+// (README or architecture notes). They are diagrams, not screenshots, and the
+// captions say so.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+
+// VisualNmap: the guided wizard, with the options the README documents.
+const wizard = [
+  { q: 'What do you want to find out?', a: 'What software is running?' },
+  { q: 'What do you want to scan?', a: '192.168.1.0/24' },
+  { q: 'How fast and how quiet?', a: 'Aggressive' },
+  { q: 'Review and run', a: 'Run scan' },
+];
+const command = [
+  { part: 'nmap', note: 'the scanner itself' },
+  { part: '-sV', note: 'ask each open port what program and version it runs' },
+  { part: '-F', note: 'check the 100 most common ports' },
+  { part: '-T4', note: 'faster timing, fine on a network you own' },
+  { part: '192.168.1.0/24', note: '256 addresses, a typical home network' },
+];
+
+// Drone: the safety states and what moves between them.
+const states = [
+  { name: 'Disarmed', how: 'throttle at zero, then press and hold' },
+  { name: 'Armed', how: 'no fresh command for 300 ms' },
+  { name: 'Failsafe', how: 'hold for 2 s to clear' },
+];
+
+// EVAMED: the four life-cycle stages a building is modelled through.
+const stages = ['Production', 'Construction', 'Use', 'End of life'];
+
+// Robot-safety challenge: public leaderboard score per submission.
+const scores = [
+  { n: '01', score: 0.7866, what: 'Baseline', episodes: '3,888' },
+  { n: '02', score: 0.8075, what: 'Risk features', episodes: '3,888' },
+  { n: '03', score: 0.8154, what: 'Blended models', episodes: '9,072' },
+  { n: '04', score: 0.8224, what: 'More training data', episodes: '23,727' },
+];
+const floor = 0.77;
+const ceiling = 0.83;
+const height = (score: number) => Math.round(((score - floor) / (ceiling - floor)) * 100);
+---
+
+{slug === 'visualnmap' && (
+  <figure class="visual" data-reveal>
+    <ol class="wizard" role="list">
+      {wizard.map((step, i) => (
+        <li style={`--i:${i}`}>
+          <span class="mono num">Step {i + 1}</span>
+          <span class="q">{step.q}</span>
+          <span class="a">{step.a}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="cmd">
+      <p class="mono label">The command it builds</p>
+      <p class="line mono" aria-label={command.map((c) => c.part).join(' ')}>
+        {command.map((c, i) => (
+          <span class="tok" style={`--i:${i}`} aria-hidden="true">
+            {c.part}
+          </span>
+        ))}
+      </p>
+      <dl class="parts">
+        {command.map((c) => (
+          <div>
+            <dt class="mono">{c.part}</dt>
+            <dd>{c.note}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <figcaption>
+      The guided flow, using options from the project’s documentation. Every part of the command is
+      explained before anything runs.
+    </figcaption>
+  </figure>
+)}
+
+{slug === 'drone-ground-control' && (
+  <figure class="visual" data-reveal data-live>
+    <ol class="states" role="list">
+      {states.map((s, i) => (
+        <li style={`--i:${i}`} data-state={s.name.toLowerCase()}>
+          <span class="pill">{s.name}</span>
+          <span class="how">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path
+                d="M4 12h15M13 6l6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            {s.how}
+          </span>
+        </li>
+      ))}
+      <li class="back" style="--i:3">
+        <span class="pill ghost">Disarmed again</span>
+      </li>
+    </ol>
+    <figcaption>
+      The safety rules live in the real-time core, not the web page. If the page, the gateway or the
+      network stalls, the core stops hearing fresh commands and treats that as a failsafe.
+    </figcaption>
+  </figure>
+)}
+
+{slug === 'evamed' && (
+  <figure class="visual" data-reveal data-live>
+    <ol class="stages" role="list">
+      {stages.map((s, i) => (
+        <li style={`--i:${i}`}>
+          <span class="mono num">0{i + 1}</span>
+          <span class="name">{s}</span>
+          <span class="bar" aria-hidden="true" />
+        </li>
+      ))}
+    </ol>
+    <figcaption>
+      A building is modelled one life-cycle stage at a time, and each stage is edited in place. The
+      results compare the environmental impact of all four.
+    </figcaption>
+  </figure>
+)}
+
+{slug === 'beyond-the-browser' && (
+  <figure class="visual" data-reveal>
+    <p class="mono label">Robot-safety challenge: public leaderboard score by submission</p>
+    <ol class="chart" role="list">
+      {scores.map((s, i) => (
+        <li style={`--i:${i};--h:${height(s.score)}%`}>
+          <span class="col" aria-hidden="true">
+            <span class="fill" />
+          </span>
+          <span class="score mono">{s.score.toFixed(4)}</span>
+          <span class="what">{s.what}</span>
+          <span class="eps mono">{s.episodes} episodes</span>
+        </li>
+      ))}
+    </ol>
+    <figcaption>
+      Four submissions, from the starter baseline to the best score. The bars start at {floor}, not
+      zero, so the differences are visible; a perfect score is 1.
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  .visual {
+    padding: clamp(1.5rem, 1rem + 3vw, 3rem);
+    border-radius: 24px;
+    background: var(--bg-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition:
+      opacity 560ms var(--ease-out),
+      transform 560ms var(--ease-out);
+  }
+  figcaption {
+    margin-top: 1.75rem;
+    max-width: 42rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .label {
+    margin-bottom: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .num {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tint);
+  }
+  ol {
+    margin: 0;
+  }
+
+  /* Pieces appear one after another once the figure scrolls into view. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .visual li,
+    .visual .tok {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 420ms var(--ease-out),
+        transform 420ms var(--ease-out);
+      transition-delay: calc(160ms + var(--i) * 80ms);
+    }
+    .visual.is-in li,
+    .visual.is-in .tok {
+      opacity: 1;
+      transform: none;
+    }
+    .visual .tok {
+      transition-delay: calc(560ms + var(--i) * 90ms);
+    }
+  }
+
+  /* ---- VisualNmap ---- */
+  .wizard {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .wizard li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .q {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .a {
+    justify-self: start;
+    margin-top: 0.25rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tint) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 50%, transparent);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .cmd {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    border-radius: 14px;
+    background: rgb(0 0 0 / 0.35);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: clamp(0.95rem, 0.8rem + 0.8vw, 1.3rem);
+  }
+  .tok {
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    color: var(--accent-bright);
+  }
+  .parts {
+    display: grid;
+    gap: 0.45rem;
+    margin: 1.25rem 0 0;
+    font-size: 0.9rem;
+  }
+  .parts div {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
+  }
+  .parts dt {
+    color: var(--text);
+  }
+  .parts dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* ---- Drone ---- */
+  .states {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    align-items: start;
+    gap: 1rem;
+  }
+  .states li {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 14rem;
+  }
+  .pill {
+    justify-self: start;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .pill.ghost {
+    background: transparent;
+    box-shadow: none;
+    outline: 1px dashed var(--line-strong);
+    outline-offset: -1px;
+    color: var(--muted);
+  }
+  [data-state='armed'] .pill {
+    box-shadow: inset 0 0 0 1px var(--mint);
+    color: var(--mint);
+  }
+  [data-state='failsafe'] .pill {
+    box-shadow: inset 0 0 0 1px var(--amber);
+    color: var(--amber);
+  }
+  .how {
+    display: grid;
+    grid-template-columns: 1rem 1fr;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .how svg {
+    margin-top: 0.2rem;
+    color: var(--tint);
+  }
+
+  /* ---- EVAMED ---- */
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .stages li {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.1rem;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .name {
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .bar {
+    position: relative;
+    height: 3px;
+    margin-top: 0.75rem;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.1);
+    overflow: hidden;
+  }
+  /* A marker steps through the stages, one at a time. */
+  .bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--tint);
+    transform: translateX(-101%);
+    animation: stage 8s linear infinite;
+    animation-delay: calc(var(--i) * 2s);
+  }
+  @keyframes stage {
+    0% {
+      transform: translateX(-101%);
+    }
+    22%,
+    25% {
+      transform: translateX(0);
+    }
+    25.01%,
+    100% {
+      transform: translateX(-101%);
+    }
+  }
+
+  /* ---- Scores ---- */
+  .chart {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+  .chart li {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .col {
+    display: flex;
+    align-items: flex-end;
+    height: 11rem;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .fill {
+    width: 100%;
+    height: var(--h);
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--tint) 12%, transparent),
+      color-mix(in srgb, var(--tint) 70%, transparent)
+    );
+    transform-origin: 50% 100%;
+  }
+  .score {
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .what {
+    font-size: 0.9rem;
+  }
+  .eps {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .fill {
+      transform: scaleY(0.04);
+      transition: transform 900ms var(--ease-out);
+      transition-delay: calc(200ms + var(--i) * 90ms);
+    }
+    .visual.is-in .fill {
+      transform: none;
+    }
+  }
+
+  @media (scripting: enabled) {
+    .visual:not([data-running]) .bar::after {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar::after {
+      animation: none;
+      transform: none;
+      opacity: 0.5;
+    }
+  }
+
+  @media (max-width: 52rem) {
+    .wizard,
+    .stages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .states {
+      grid-template-columns: 1fr;
+      justify-content: start;
+    }
+    .states li {
+      max-width: none;
+    }
+    .parts div {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+    .col {
+      height: 8rem;
+    }
+    .what {
+      font-size: 0.8rem;
+    }
+    .score {
+      font-size: 1rem;
+    }
+  }
+  @media (max-width: 26rem) {
+    .wizard {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

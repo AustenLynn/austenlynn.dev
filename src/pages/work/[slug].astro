@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CaseVisual from '../../components/CaseVisual.astro';
 import Flow from '../../components/Flow.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -106,6 +107,11 @@ const jsonLd = [
           <p class="label">{f.label}</p>
         </div>
       ))}
+    </section>
+
+    <section class="wrap closer" aria-label="A closer look">
+      <h2 class="eyebrow">A closer look</h2>
+      <CaseVisual slug={project.slug} />
     </section>
 
     <div class="wrap body">
@@ -240,6 +246,11 @@ const jsonLd = [
     max-width: 20rem;
   }
 
+  .closer {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: clamp(3rem, 6vw, 6rem);
+  }
   .body {
     margin-top: clamp(4rem, 8vw, 8rem);
   }
