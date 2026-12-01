@@ -121,7 +121,6 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
@@ -173,7 +172,8 @@ h3 {
   text-wrap: balance;
 }
 
-p {
+/* `pretty` costs layout time, so it is kept to the large intro lines. */
+.lede {
   text-wrap: pretty;
 }
 

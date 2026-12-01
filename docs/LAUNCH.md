@@ -167,18 +167,18 @@ the state bucket.
 
 ## 5. What was checked before launch
 
-| Area           | How                                                                                                                                                                                    |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pages          | Every page loads with one `h1`, a description, canonical link and preview image                                                                                                        |
-| Links          | Every internal link and in-page anchor resolves                                                                                                                                        |
-| Accessibility  | axe checks (WCAG 2.2 AA) on every page, desktop and phone                                                                                                                              |
-| No tracking    | Tests assert no cookies, no storage and no third-party requests                                                                                                                        |
-| Without script | Content is visible and the menu works with scripting turned off                                                                                                                        |
-| Layout         | No sideways scrolling from 320 px wide up                                                                                                                                              |
-| Contact form   | Unit tests for validation, spam trap, rate limit and logging; browser tests for success and failure                                                                                    |
-| Container      | Built and smoke-tested in the pipeline: status codes, security headers, caching, compression                                                                                           |
-| Live site      | The same smoke test runs against the live address after each deploy                                                                                                                    |
-| Speed          | Lighthouse on the live home page, mobile settings, 2026-12-01: performance 100, accessibility 100, best practices 100, SEO 100. Largest paint 1.3 s, no layout shift, 101 KiB in total |
+| Area           | How                                                                                                                                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pages          | Every page loads with one `h1`, a description, canonical link and preview image                                                                                                                                                                                     |
+| Links          | Every internal link and in-page anchor resolves                                                                                                                                                                                                                     |
+| Accessibility  | axe checks (WCAG 2.2 AA) on every page, desktop and phone                                                                                                                                                                                                           |
+| No tracking    | Tests assert no cookies, no storage and no third-party requests                                                                                                                                                                                                     |
+| Without script | Content is visible and the menu works with scripting turned off                                                                                                                                                                                                     |
+| Layout         | No sideways scrolling from 320 px wide up                                                                                                                                                                                                                           |
+| Contact form   | Unit tests for validation, spam trap, rate limit and logging; browser tests for success and failure                                                                                                                                                                 |
+| Container      | Built and smoke-tested in the pipeline: status codes, security headers, caching, compression                                                                                                                                                                        |
+| Live site      | The same smoke test runs against the live address after each deploy                                                                                                                                                                                                 |
+| Speed          | Lighthouse on the live site, mobile settings, 2026-12-01. Home, about and contact: 100 for performance, accessibility, best practices and SEO. A case-study page: performance 94, the rest 100. Largest paint 1.1 to 1.5 s, no layout shift, about 100 KiB per page |
 
 ## 6. Known gaps
 
