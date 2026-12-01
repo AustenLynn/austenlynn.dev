@@ -7,11 +7,9 @@ day. Written 2026-12-01.
 
 ### 1.1 Confirm the inbox (2 minutes, blocks the contact form)
 
-Status on 2026-12-01: not confirmed yet. The form's back end was tested live
-up to the point of sending (validation, spam trap, origin check, rate limit);
-the send itself was refused by SES because the inbox is unverified, which is
-the expected result until you click the link. A real delivered message has
-therefore not been seen yet.
+Status on 2026-12-01: done. The inbox was confirmed, and a test message sent
+through the live form endpoint was accepted by SES for delivery. If it landed
+in spam, see step 3 below.
 
 Amazon SES emailed a verification link to the inbox address when the
 infrastructure was created. Until that link is clicked, the form shows
