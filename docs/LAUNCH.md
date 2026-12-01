@@ -7,6 +7,12 @@ day. Written 2026-12-01.
 
 ### 1.1 Confirm the inbox (2 minutes, blocks the contact form)
 
+Status on 2026-12-01: not confirmed yet. The form's back end was tested live
+up to the point of sending (validation, spam trap, origin check, rate limit);
+the send itself was refused by SES because the inbox is unverified, which is
+the expected result until you click the link. A real delivered message has
+therefore not been seen yet.
+
 Amazon SES emailed a verification link to the inbox address when the
 infrastructure was created. Until that link is clicked, the form shows
 visitors an error instead of delivering.
@@ -161,17 +167,18 @@ the state bucket.
 
 ## 5. What was checked before launch
 
-| Area           | How                                                                                                 |
-| -------------- | --------------------------------------------------------------------------------------------------- |
-| Pages          | Every page loads with one `h1`, a description, canonical link and preview image                     |
-| Links          | Every internal link and in-page anchor resolves                                                     |
-| Accessibility  | axe checks (WCAG 2.2 AA) on every page, desktop and phone                                           |
-| No tracking    | Tests assert no cookies, no storage and no third-party requests                                     |
-| Without script | Content is visible and the menu works with scripting turned off                                     |
-| Layout         | No sideways scrolling from 320 px wide up                                                           |
-| Contact form   | Unit tests for validation, spam trap, rate limit and logging; browser tests for success and failure |
-| Container      | Built and smoke-tested in the pipeline: status codes, security headers, caching, compression        |
-| Live site      | The same smoke test runs against the live address after each deploy                                 |
+| Area           | How                                                                                                                                                                                    |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pages          | Every page loads with one `h1`, a description, canonical link and preview image                                                                                                        |
+| Links          | Every internal link and in-page anchor resolves                                                                                                                                        |
+| Accessibility  | axe checks (WCAG 2.2 AA) on every page, desktop and phone                                                                                                                              |
+| No tracking    | Tests assert no cookies, no storage and no third-party requests                                                                                                                        |
+| Without script | Content is visible and the menu works with scripting turned off                                                                                                                        |
+| Layout         | No sideways scrolling from 320 px wide up                                                                                                                                              |
+| Contact form   | Unit tests for validation, spam trap, rate limit and logging; browser tests for success and failure                                                                                    |
+| Container      | Built and smoke-tested in the pipeline: status codes, security headers, caching, compression                                                                                           |
+| Live site      | The same smoke test runs against the live address after each deploy                                                                                                                    |
+| Speed          | Lighthouse on the live home page, mobile settings, 2026-12-01: performance 100, accessibility 100, best practices 100, SEO 100. Largest paint 1.3 s, no layout shift, 101 KiB in total |
 
 ## 6. Known gaps
 

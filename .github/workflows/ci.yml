@@ -23,7 +23,7 @@ jobs:
   site:
     name: site (types, tests, build, browser checks)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -50,11 +50,14 @@ jobs:
           SITE_URL: http://localhost:4322
           PUBLIC_CONTACT_ENDPOINT: https://contact-endpoint.test/
 
-      - name: Install browser
-        run: npx playwright install --with-deps chromium
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
 
+      # Chrome on desktop and phone, plus Firefox and Safari's engine.
       - name: Browser and accessibility checks
         run: npm run test:e2e
+        env:
+          CROSS_BROWSER: '1'
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

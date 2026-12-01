@@ -42,7 +42,7 @@ check "no cookies set" bash -c "! curl -s -o /dev/null -D - '$BASE/' | grep -qi 
 check "pages revalidate" has_header "$BASE/" "^cache-control: no-cache"
 check "hashed files cache long" bash -c "
   asset=\$(curl -s '$BASE/' | grep -oE '/_astro/[^\"]+\.css' | head -1)
-  [ -n \"\$asset\" ] && curl -s -o /dev/null -D - '$BASE'\"\$asset\" | grep -qiE '^cache-control: max-age=315360000'"
+  [ -n \"\$asset\" ] && curl -s -o /dev/null -D - '$BASE'\"\$asset\" | grep -qiE '^cache-control: public, max-age=31536000, immutable'"
 check "text is compressed" bash -c "curl -s -o /dev/null -D - -H 'accept-encoding: gzip' '$BASE/' | grep -qiE '^content-encoding: gzip'"
 
 if [ "$MODE" = "live" ]; then

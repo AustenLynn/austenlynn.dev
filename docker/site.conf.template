@@ -2,12 +2,12 @@
 # (envsubst on /etc/nginx/templates); every other $variable is left alone.
 
 # How long browsers may keep each kind of file.
-map $uri $site_expires {
-  default                 -1;      # HTML: always revalidate
-  ~^/_astro/              max;     # fingerprinted file names never change
-  ~^/fonts/               30d;
-  ~^/og/                  7d;
-  ~\.(?:png|ico|svg|webmanifest)$  7d;
+map $uri $site_cache {
+  default                           "no-cache";                             # HTML: always revalidate
+  ~^/_astro/                        "public, max-age=31536000, immutable";  # fingerprinted names never change
+  ~^/fonts/                         "public, max-age=2592000";
+  ~^/og/                            "public, max-age=604800";
+  ~\.(?:png|ico|svg|webmanifest)$   "public, max-age=604800";
 }
 
 server {
@@ -33,9 +33,10 @@ server {
   gzip_types text/css application/javascript application/json application/manifest+json
              image/svg+xml text/plain application/xml text/xml;
 
-  expires $site_expires;
-
-  # Security headers, on every response including errors.
+  # Caching and security headers, on every response including errors.
+  # They are all set here, at one level: a location that added its own header
+  # would silently drop these.
+  add_header Cache-Control $site_cache always;
   add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${CONTACT_ORIGIN}; form-action 'self' ${CONTACT_ORIGIN}; manifest-src 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests" always;
   add_header Strict-Transport-Security "max-age=63072000" always;
   add_header X-Content-Type-Options "nosniff" always;
