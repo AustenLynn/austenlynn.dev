@@ -10,10 +10,16 @@ variable "name" {
   default     = "austenlynn-site"
 }
 
-variable "github_repository" {
-  description = "owner/name of the GitHub repository allowed to deploy."
+variable "github_oidc_subject_prefix" {
+  description = <<-EOT
+    Start of the subject GitHub puts in its OIDC token for the repository that
+    may deploy. Newer repositories use an immutable form that includes the
+    numeric owner and repository ids, so a renamed or re-created repository
+    cannot reuse the role. Read it with:
+      gh api repos/OWNER/NAME/actions/oidc/customization/sub --jq .sub_claim_prefix
+  EOT
   type        = string
-  default     = "AustenLynn/austenlynn.dev"
+  default     = "repo:AustenLynn@109390188/austenlynn.dev@1478992630"
 }
 
 variable "container_power" {
