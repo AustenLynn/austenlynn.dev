@@ -57,9 +57,9 @@ const height = (score: number) => Math.round(((score - floor) / (ceiling - floor
     </ol>
     <div class="cmd">
       <p class="mono label">The command it builds</p>
-      <p class="line mono" aria-label={command.map((c) => c.part).join(' ')}>
+      <p class="line mono">
         {command.map((c, i) => (
-          <span class="tok" style={`--i:${i}`} aria-hidden="true">
+          <span class="tok" style={`--i:${i}`}>
             {c.part}
           </span>
         ))}
