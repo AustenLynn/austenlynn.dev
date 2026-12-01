@@ -91,7 +91,10 @@ export function createHandler({ send, store, env, now = () => new Date(), log = 
           status: error?.$metadata?.httpStatusCode,
         }),
       );
-      return json(500, { error: 'Something went wrong on my side. Please try again in a moment.' });
+      return json(500, {
+        error:
+          'Something went wrong on my side. Please try again in a moment, or reach me through GitHub.',
+      });
     }
   };
 }

@@ -116,7 +116,11 @@ function contactForm() {
         return;
       }
       const body = (await response.json().catch(() => null)) as { error?: string } | null;
-      say('error', body?.error ?? 'Something went wrong on my side. Please try again in a moment.');
+      say(
+        'error',
+        body?.error ??
+          'Something went wrong on my side. Please try again in a moment, or reach me through GitHub.',
+      );
     } catch {
       say('error', 'Could not reach the server. Check your connection and try again.');
     } finally {
