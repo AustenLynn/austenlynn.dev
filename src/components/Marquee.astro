@@ -1,0 +1,106 @@
+---
+// A slow strip of the tools behind the work. The list is shown twice so the
+// loop is seamless; the copy is hidden from screen readers.
+const items = [
+  'TypeScript',
+  'Angular',
+  'React',
+  'Astro',
+  'Python',
+  'Django',
+  'FastAPI',
+  'Node.js',
+  'PostgreSQL',
+  'WebSocket',
+  'WebRTC',
+  'C',
+  'Docker',
+  'Terraform',
+  'AWS',
+  'GitHub Actions',
+];
+---
+
+<div class="marquee" data-live>
+  <p class="visually-hidden">Tools I work with: {items.join(', ')}.</p>
+  <div class="track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul role="list">
+        {items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--line);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide 48s linear infinite;
+  }
+  ul {
+    display: flex;
+    flex: none;
+    margin: 0;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  li::after {
+    content: '';
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .marquee:hover .track {
+      animation-play-state: paused;
+    }
+  }
+  @media (scripting: enabled) {
+    .marquee:not([data-running]) .track {
+      animation-play-state: paused;
+    }
+  }
+  /* With reduced motion the strip stands still and simply wraps. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .track {
+      width: auto;
+      animation: none;
+    }
+    ul {
+      flex-wrap: wrap;
+      row-gap: 0.6rem;
+    }
+    ul + ul {
+      display: none;
+    }
+  }
+</style>

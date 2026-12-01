@@ -125,8 +125,26 @@ function contactForm() {
   });
 }
 
+/** Work cards: a soft light follows the mouse. Skipped for touch. */
+function spotlight() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  for (const el of document.querySelectorAll<HTMLElement>('[data-spot]')) {
+    let frame = 0;
+    el.addEventListener('pointermove', (event) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const box = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${event.clientX - box.left}px`);
+        el.style.setProperty('--my', `${event.clientY - box.top}px`);
+      });
+    });
+  }
+}
+
 header();
 reveals();
+spotlight();
 liveRegions();
 story();
 contactForm();

@@ -20,7 +20,7 @@ RUN npm run build
 
 # ---- serve it ---------------------------------------------------------------
 # The unprivileged image runs Nginx as a non-root user on port 8080.
-FROM nginxinc/nginx-unprivileged:1.29-alpine
+FROM nginxinc/nginx-unprivileged:stable-alpine
 
 # Used by the Content-Security-Policy so the browser may post the form.
 ARG PUBLIC_CONTACT_ENDPOINT=

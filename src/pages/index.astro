@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroVisual from '../components/HeroVisual.astro';
+import Marquee from '../components/Marquee.astro';
 import ProcessStory from '../components/ProcessStory.astro';
 import WorkCard from '../components/WorkCard.astro';
 import Icon from '../components/Icon.astro';
@@ -42,6 +43,13 @@ const services = [
   },
 ];
 
+// The headline rises in word by word. Each word sits in a clipping box.
+const headline = [
+  ...'Web apps that work with the'.split(' ').map((text) => ({ text, serif: false })),
+  { text: 'real', serif: true },
+  { text: 'world.', serif: true },
+];
+
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -59,8 +67,14 @@ const faqLd = {
       <p class="eyebrow" data-reveal>
         Freelance web app developer
       </p>
-      <h1 class="display" data-reveal style="--i:1">
-        Web apps that work with the <span class="serif">real world.</span>
+      <h1 class="display rise" aria-label="Web apps that work with the real world.">
+        {headline.map((word, i) => (
+          <>
+            <span class="w" aria-hidden="true" style={`--w:${i}`}>
+              <span class:list={[{ serif: word.serif }]}>{word.text}</span>
+            </span>{' '}
+          </>
+        ))}
       </h1>
       <div class="hero-row" data-reveal style="--i:2">
         <p class="lede">
@@ -80,6 +94,10 @@ const faqLd = {
       <HeroVisual />
     </div>
   </section>
+
+  <div class="wrap strip">
+    <Marquee />
+  </div>
 
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
@@ -169,6 +187,34 @@ const faqLd = {
   .hero h1 {
     margin-top: 1.5rem;
     max-width: 14ch;
+  }
+  /* Word-by-word entrance. The clip box has extra room below and to the
+     right so descenders and the italic overhang are not cut off. */
+  .w {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.08em;
+    padding: 0 0.06em 0.16em 0;
+    margin: 0 -0.06em -0.16em 0;
+    vertical-align: bottom;
+  }
+  .w > span {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .w > span {
+      transform: translateY(105%);
+      animation: rise 900ms var(--ease-out) forwards;
+      animation-delay: calc(80ms + var(--w) * 60ms);
+    }
+  }
+  @keyframes rise {
+    to {
+      transform: none;
+    }
+  }
+  .strip {
+    margin-top: clamp(1rem, 3vw, 3rem);
   }
   .hero-row {
     display: flex;
