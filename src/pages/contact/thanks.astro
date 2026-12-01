@@ -1,0 +1,37 @@
+---
+// Shown after the form is sent with scripting turned off: the contact
+// function redirects here.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+---
+
+<Base
+  title="Message sent"
+  description="Your message has been sent. Austen Lynn reads every enquiry and replies personally."
+  noindex
+>
+  <section class="wrap box">
+    <p class="eyebrow" data-accent="mint">
+      Message sent
+    </p>
+    <h1 class="display">
+      Thank <span class="serif">you.</span>
+    </h1>
+    <p class="lede">
+      Your message is on its way. I read every one myself and usually reply within two working days.
+    </p>
+    <a class="btn btn--ghost" href="/work/">
+      See the work meanwhile
+      <Icon name="arrow-right" />
+    </a>
+  </section>
+</Base>
+
+<style>
+  .box {
+    display: grid;
+    justify-items: start;
+    gap: 1.75rem;
+    padding-block: clamp(4rem, 3rem + 8vw, 10rem);
+  }
+</style>

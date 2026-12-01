@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (which is git-ignored) and fill in.
+
+# Inbox that receives contact form messages. SES emails it a verification
+# link that must be clicked before the form can deliver.
+contact_to = "you@example.com"
+
+# Set once the domain is registered in Route 53, then apply twice
+# (see domain.tf). Optionally move the sender onto the domain as well.
+# domain_name  = "austenlynn.dev"
+# contact_from = "hello@austenlynn.dev"

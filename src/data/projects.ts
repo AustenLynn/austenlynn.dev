@@ -1,0 +1,280 @@
+// Every fact here comes from the project's own repository (README, docs,
+// package manifests). Keep it that way: no invented clients, numbers or quotes.
+
+export type FlowNode = {
+  label: string;
+  note?: string;
+  /** hardware is drawn dashed; person is drawn as a pill */
+  kind?: 'software' | 'hardware' | 'person';
+};
+
+/** One step of a system diagram. An array is a stack of parallel nodes. */
+export type FlowStep = FlowNode | FlowNode[];
+
+export type Fact = { value: string; label: string };
+
+export type Section = {
+  heading: string;
+  body: string[];
+  points?: string[];
+};
+
+export type Project = {
+  slug: string;
+  order: number;
+  title: string;
+  kicker: string;
+  summary: string;
+  /** one line for cards and meta descriptions */
+  oneLiner: string;
+  role: string;
+  year: string;
+  stack: string[];
+  facts: Fact[];
+  flow: FlowStep[];
+  flowCaption: string;
+  sections: Section[];
+  repo?: string;
+  accent: 'blue' | 'mint' | 'amber' | 'violet';
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'evamed',
+    order: 1,
+    title: 'EVAMED',
+    kicker: 'Full-stack product',
+    oneLiner:
+      'A life-cycle assessment platform that tells architects the environmental cost of a building before it is built.',
+    summary:
+      'EVAMED lets architects and engineers model a building stage by stage, from materials to demolition, and see its environmental impact. I took over an existing codebase, merged it into one repository, modernised it and now ship every change through an automated pipeline.',
+    role: 'Lead developer: front end, API, data, infrastructure',
+    year: '2026',
+    stack: [
+      'Angular 22',
+      'TypeScript',
+      'Django 5.2',
+      'Django REST Framework',
+      'PostgreSQL 17',
+      'Firebase Auth',
+      'Docker',
+      'Terraform',
+      'AWS Lightsail',
+      'GitHub Actions',
+    ],
+    facts: [
+      {
+        value: '4',
+        label: 'life-cycle stages modelled: production, construction, use, end of life',
+      },
+      { value: '320+', label: 'commits since taking the project over' },
+      { value: '0', label: 'AWS keys stored in the pipeline; deploys use short-lived logins' },
+    ],
+    flow: [
+      { label: 'Architect', note: 'in the browser', kind: 'person' },
+      { label: 'Angular app', note: 'project editor, charts' },
+      { label: 'Django API', note: 'REST, token-verified' },
+      [
+        { label: 'PostgreSQL', note: 'projects, catalogues' },
+        { label: 'Impact data', note: 'ecoinvent, ECO Platform' },
+      ],
+    ],
+    flowCaption:
+      'A project edit travels from the browser through the API to the database, and impact factors come from external life-cycle databases.',
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          'The platform already existed, split across separate repositories, with a home page that fired more than fifteen requests at once and recalculated every project in the browser on every load. It was slow, hard to deploy and risky to change.',
+        ],
+      },
+      {
+        heading: 'What I did',
+        body: [
+          'I merged the front end, API and deployment into a single repository, upgraded the stack to current versions and put tests and an automated deploy in front of every change.',
+        ],
+        points: [
+          'Found and fixed the performance problems: duplicate requests, missing database indexes, one query per row, and results computed eagerly for projects nobody had opened.',
+          'Built a material explorer backed by external life-cycle databases, with on-demand translation of material descriptions into Spanish.',
+          'Rebuilt the editing flow so each life-cycle stage is edited in place, on desktop and on a phone.',
+          'Wrote the design system down so new screens match the existing product instead of drifting from it.',
+        ],
+      },
+      {
+        heading: 'How it ships',
+        body: [
+          'The whole environment is described in Terraform. Merging to the main branch runs the back-end, front-end and audit jobs, and only then deploys. The pipeline logs in to AWS with a short-lived identity, so no long-lived keys sit in the repository settings.',
+        ],
+      },
+    ],
+    repo: 'https://github.com/AustenLynn/evamed-monorepo',
+    accent: 'mint',
+  },
+  {
+    slug: 'visualnmap',
+    order: 2,
+    title: 'VisualNmap',
+    kicker: 'Tool made usable',
+    oneLiner:
+      'A local web dashboard that turns Nmap, a powerful command-line network scanner, into something a beginner can use safely.',
+    summary:
+      'Nmap is the standard tool for finding out what is on a network, and it is controlled by dozens of cryptic flags. VisualNmap replaces the flags with a guided wizard, explains every choice in plain language and shows results people can read.',
+    role: 'Solo: design, front end, back end, packaging',
+    year: '2026',
+    stack: ['React 18', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'SQLite', 'Docker'],
+    facts: [
+      { value: '4', label: 'steps in the guided wizard, from question to running scan' },
+      { value: '2', label: 'modes: guided for learners, a one-screen builder for experts' },
+      { value: '0', label: 'free-text arguments accepted; every option is on an allowlist' },
+    ],
+    flow: [
+      { label: 'You', note: 'click, never type flags', kind: 'person' },
+      { label: 'React dashboard', note: 'wizard, live command' },
+      { label: 'FastAPI server', note: 'localhost only' },
+      { label: 'Nmap', note: 'started without a shell' },
+      { label: 'Readable results', note: 'history, compare, export' },
+    ],
+    flowCaption:
+      'Choices in the wizard become a validated list of arguments. Nmap runs directly, never through a shell, and its output comes back as plain-language results.',
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          'People learning networking are told to "just use Nmap" and then face a wall of flags with no idea which are slow, which are noisy and which need administrator rights. Mistakes are easy and, on the wrong network, can be illegal.',
+        ],
+      },
+      {
+        heading: 'What I built',
+        body: [
+          'A dashboard that runs on your own machine. A four-step wizard asks what you want to find out, what to scan and how fast, then shows the exact command it built with every part explained on hover.',
+        ],
+        points: [
+          'Live progress while a scan runs, with a cancel button.',
+          'Results as hosts, open ports and services, with a "what is this?" note for common ports.',
+          'History: reopen past scans, run them again, compare two scans, export to XML or JSON.',
+          'One script to install and start it, or a Docker setup that keeps everything in a container.',
+        ],
+      },
+      {
+        heading: 'Built to be safe',
+        body: [
+          'The app runs a powerful tool with elevated rights, so it is locked down on purpose. It only listens on your own computer, only allowlisted options can reach Nmap, targets are validated, and requests from other websites or other host names are rejected.',
+        ],
+      },
+    ],
+    repo: 'https://github.com/AustenLynn/VisualNmap',
+    accent: 'blue',
+  },
+  {
+    slug: 'drone-ground-control',
+    order: 3,
+    title: 'Drone ground control',
+    kicker: 'Real-time web app',
+    oneLiner:
+      'A web page that flies a real drone: browser to Raspberry Pi to radio, with a failsafe on every link.',
+    summary:
+      'A pilot opens a web page on a phone or computer and flies an ExpressLRS drone, with no handheld transmitter. A Raspberry Pi turns the page’s commands into radio frames in real time and serves the live video to several viewers.',
+    role: 'Lead developer on a university capstone team',
+    year: '2026',
+    stack: ['JavaScript', 'Node.js', 'WebSocket', 'C', 'WebRTC', 'Raspberry Pi', 'systemd'],
+    facts: [
+      {
+        value: '300 ms',
+        label: 'of silence from the pilot, gateway or browser triggers the failsafe',
+      },
+      { value: '< 1 s', label: 'target to detect and respond to a failure on any link' },
+      {
+        value: '3',
+        label: 'layers under test: C core, gateway, and a headless browser end to end',
+      },
+    ],
+    flow: [
+      { label: 'Pilot', note: 'phone or computer', kind: 'person' },
+      { label: 'Web app', note: 'touch and keyboard' },
+      { label: 'Gateway', note: 'Node.js, WebSocket' },
+      { label: 'Real-time core', note: 'C, isolated CPU' },
+      { label: 'ELRS radio', note: 'USB transmitter', kind: 'hardware' },
+      { label: 'Drone', note: 'in line of sight', kind: 'hardware' },
+    ],
+    flowCaption:
+      'Stick movements leave the browser over a WebSocket, cross the gateway to a real-time C program, and go out over the radio as control frames.',
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          'Flying a drone normally needs a dedicated handheld transmitter. The goal was to replace it with a web page anyone can open, without ever letting a slow network or a busy video stream put the aircraft at risk.',
+        ],
+      },
+      {
+        heading: 'What we built',
+        body: [
+          'Three pieces that each do one job: a pilot page with no build step, a gateway that speaks HTTPS and WebSocket, and a small C program that owns the radio and runs on its own CPU core so video can never starve control.',
+        ],
+        points: [
+          'Arming needs zero throttle and a deliberate press-and-hold.',
+          'Losing the pilot, the gateway or the browser’s focus triggers a failsafe that only an explicit acknowledgement clears.',
+          'Live video is served to two or more local viewers over WebRTC.',
+          'An experimental relay extends control over the internet.',
+        ],
+      },
+      {
+        heading: 'Tested without a drone',
+        body: [
+          'The C code is tested against a fake radio module on a pseudo-terminal, and an end-to-end test drives a headless browser through the gateway into the core. Most bugs are caught at a desk with the propellers off.',
+        ],
+      },
+    ],
+    repo: 'https://github.com/AustenLynn/elrs-web-gcs',
+    accent: 'amber',
+  },
+  {
+    slug: 'beyond-the-browser',
+    order: 4,
+    title: 'Beyond the browser',
+    kicker: 'Range',
+    oneLiner:
+      'Sensors, firmware and machine learning: the work that lets a web app do more than show forms.',
+    summary:
+      'Some projects need more than screens. These three show the parts I can bring when yours does: a wearable sensor feeding a phone app, a model that predicts when a robot is about to cause harm, and a forecasting problem solved by first working out what was really being asked.',
+    role: 'Solo',
+    year: '2026',
+    stack: ['Python', 'scikit-learn', 'Flutter', 'Dart', 'ESP32', 'Bluetooth LE'],
+    facts: [
+      { value: '0.8224', label: 'public leaderboard score on a robot-safety prediction challenge' },
+      { value: '~70 Hz', label: 'motion data streamed from a wearable sensor over Bluetooth' },
+      { value: '88.8%', label: 'of a forecasting test set found to be interpolation in disguise' },
+    ],
+    flow: [
+      { label: 'Sensor', note: 'ESP32 and motion unit', kind: 'hardware' },
+      { label: 'Phone app', note: 'Flutter, live chart' },
+      { label: 'ML service', note: 'Python, classification' },
+      { label: 'Verdict', note: 'shown on the phone' },
+    ],
+    flowCaption:
+      'The golf swing analyser: a sensor on the club streams a swing to a phone, which sends it to a model and shows the verdict.',
+    sections: [
+      {
+        heading: 'Golf swing analyser',
+        body: [
+          'A small sensor worn during a swing streams motion data over Bluetooth to an Android app. The app detects the swing, sends it to a Python service for classification and shows the result, with a history of past swings. I built the firmware, the app and the model.',
+        ],
+      },
+      {
+        heading: 'Predicting robot safety events',
+        body: [
+          'For a physical-AI safety challenge, the task was to predict, from under a second of camera frames and robot telemetry, the chance of a safety event if the robot continues, slows or stops. Four submissions took the score from 0.7866 to 0.8224, mostly by engineering better features and generating more training episodes.',
+        ],
+      },
+      {
+        heading: 'Forecasting global water storage',
+        body: [
+          'A challenge framed as forecasting water storage one month ahead across the globe. Before modelling, I checked the test set and found most of the months to predict sat between two observed ones. Treating it as interpolation, with a simple baseline to beat, was the honest way to approach it.',
+        ],
+      },
+    ],
+    repo: 'https://github.com/AustenLynn',
+    accent: 'violet',
+  },
+];
+
+export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);

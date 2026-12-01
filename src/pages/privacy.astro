@@ -1,0 +1,121 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+
+<Legal
+  title="Privacy notice"
+  description="What this site collects (very little), why, where it goes and how to have it removed."
+  intro="The short version: this site sets no cookies, runs no analytics and loads nothing from other companies. The only personal information it handles is what you choose to send through the contact form."
+>
+  <h2>Who is responsible</h2>
+  <p>
+    This site is run by {site.name}, a freelance web developer working under that name. To ask
+    anything about your information, use the <a href="/contact/">contact form</a> and mention
+    “privacy” in your message.
+  </p>
+
+  <h2>What is collected, and why</h2>
+
+  <h3>When you browse the site</h3>
+  <p>
+    Nothing is stored about you. There are no cookies, no local storage, no analytics, no
+    advertising and no fingerprinting. Fonts, styles and scripts are all served from this site, so
+    your browser does not contact any other company when you load a page.
+  </p>
+  <p>
+    As with any website, your browser sends its IP address and basic technical details (such as
+    browser type) to the server so the page can be delivered. The web server is configured not to
+    keep a log of visits. The hosting provider may process this technical data briefly to deliver
+    pages and protect its network.
+  </p>
+
+  <h3>When you send the contact form</h3>
+  <p>The form asks for:</p>
+  <ul>
+    <li>
+      <strong>Your name and email address</strong>, so I can reply to you.
+    </li>
+    <li>
+      <strong>Your message</strong>, and optionally a budget and timeline, so I can understand the
+      project.
+    </li>
+  </ul>
+  <p>
+    Your message is delivered to my email inbox and is not saved in a database on this site. I use
+    it only to reply to you and, if we work together, to carry out the project. I do not add you to
+    a mailing list, and I do not sell or share your details for marketing.
+  </p>
+  <p>
+    To stop automated abuse, the form limits how many messages can be sent from one connection. To
+    do that it keeps a scrambled fingerprint of the sender’s IP address, which cannot be turned back
+    into the address. The fingerprint expires after 24 hours and is then removed automatically,
+    which can take a few days, and the key used to scramble it is replaced every day.
+  </p>
+
+  <h2>Legal basis</h2>
+  <p>
+    Where data protection law such as the GDPR applies, I rely on two grounds: taking steps at your
+    request before entering into a contract (answering your enquiry), and my legitimate interest in
+    running a secure website and keeping a record of business correspondence.
+  </p>
+
+  <h2>Who else handles the information</h2>
+  <ul>
+    <li>
+      <strong>Amazon Web Services</strong> hosts this site and delivers contact form messages by
+      email. Servers are in the United States.
+    </li>
+    <li>
+      <strong>My email provider</strong> stores the messages I receive, like any other email.
+    </li>
+  </ul>
+  <p>
+    These companies process the information on my behalf and under their own security and privacy
+    commitments. Because they operate in the United States, your information may be processed
+    outside the country you live in.
+  </p>
+
+  <h2>How long it is kept</h2>
+  <ul>
+    <li>Enquiries that do not lead to a project are deleted within 12 months.</li>
+    <li>
+      Correspondence with clients is kept for as long as the working relationship lasts and for as
+      long afterwards as tax and accounting rules require.
+    </li>
+    <li>
+      The abuse-prevention fingerprint expires after 24 hours and is removed within a few days.
+    </li>
+  </ul>
+
+  <h2>Your choices and rights</h2>
+  <p>You can ask me at any time to:</p>
+  <ul>
+    <li>tell you what information I hold about you and send you a copy;</li>
+    <li>correct it or delete it;</li>
+    <li>stop using it, or restrict how it is used.</li>
+  </ul>
+  <p>
+    I will answer within 30 days. If you are not satisfied with the answer, you have the right to
+    complain to the data protection authority where you live.
+  </p>
+
+  <h2>Cookies</h2>
+  <p>
+    This site does not use cookies or similar technologies, which is why you were not shown a cookie
+    banner. If that ever changes, this notice will be updated first and you will be asked for
+    consent where the law requires it.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This site is aimed at businesses and is not directed at children. Please do not send personal
+    information about a child through the contact form.
+  </p>
+
+  <h2>Changes to this notice</h2>
+  <p>
+    If the way this site handles information changes, this page will be updated and the date at the
+    top will change with it.
+  </p>
+</Legal>

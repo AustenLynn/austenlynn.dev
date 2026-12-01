@@ -1,0 +1,90 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+
+<Legal
+  title="Terms of use"
+  description="The terms for using this website: what the content is, who owns it and what it does and does not promise."
+  intro="These terms cover this website only. Any project we work on together is covered by its own written agreement."
+>
+  <h2>About this site</h2>
+  <p>
+    This website presents the work and services of {site.name}, a freelance web developer working
+    under that name. By using the site you agree to these terms. If you do not agree, please do not
+    use it.
+  </p>
+
+  <h2>No contract from browsing or enquiring</h2>
+  <p>
+    Nothing on this site is an offer that can be accepted to form a contract. Sending a message
+    through the contact form does not create a client relationship. Work starts only once we have
+    both agreed a written scope and price.
+  </p>
+
+  <h2>Content and accuracy</h2>
+  <p>
+    I try to keep everything here accurate and up to date. Project descriptions reflect the state of
+    each project when the page was written, and the linked source code is the authoritative record.
+    The site is provided as it is, without any guarantee that it will always be available or free of
+    errors.
+  </p>
+
+  <h2>Ownership</h2>
+  <p>
+    The text, design and diagrams on this site belong to {site.name}, unless stated otherwise. You
+    are welcome to link to any page and to quote short passages with credit. Please do not copy the
+    design or the writing wholesale.
+  </p>
+  <p>
+    The{' '}
+    <a href={site.repo} rel="noopener">
+      source code of this site
+    </a>{' '}
+    is published under the licence stated in its repository. The typefaces (Geist, Geist Mono and
+    Instrument Serif) are used under the SIL Open Font License.
+  </p>
+  <p>
+    Names and trademarks of tools and products mentioned on this site belong to their owners.
+    Mentioning them does not imply any endorsement or partnership.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    This site links to other websites, such as GitHub. I am not responsible for their content or for
+    how they handle your information.
+  </p>
+
+  <h2>Acceptable use</h2>
+  <p>
+    Please do not try to disrupt the site, probe it for weaknesses without permission, or use the
+    contact form to send spam or unlawful material. If you believe you have found a security
+    problem, I would be grateful if you told me through the contact form.
+  </p>
+
+  <h2>Liability</h2>
+  <p>
+    To the extent the law allows, {site.name} is not liable for any loss arising from use of this
+    website or reliance on its content. Nothing in these terms limits liability that cannot be
+    limited by law.
+  </p>
+
+  <h2 id="accessibility">Accessibility</h2>
+  <p>
+    This site is built to be usable by everyone: it can be operated by keyboard, works with screen
+    readers, respects the reduced-motion setting and keeps text contrast high. If something does not
+    work for you, please tell me through the <a href="/contact/">contact form</a> and I will fix it.
+  </p>
+
+  <h2>Privacy</h2>
+  <p>
+    How this site handles personal information is described in the
+    <a href="/privacy/">privacy notice</a>.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    These terms may be updated from time to time. The date at the top of the page shows when they
+    last changed.
+  </p>
+</Legal>

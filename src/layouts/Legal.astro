@@ -1,0 +1,51 @@
+---
+import Base from './Base.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+}
+const { title, description, intro } = Astro.props;
+const updated = new Date(site.lastLegalUpdate).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Base title={title} description={description}>
+  <article class="wrap legal">
+    <header>
+      <p class="eyebrow">Legal</p>
+      <h1 class="h2">{title}</h1>
+      <p class="lede">{intro}</p>
+      <p class="updated mono">
+        Last updated <time datetime={site.lastLegalUpdate}>{updated}</time>
+      </p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-top: clamp(3rem, 2rem + 5vw, 6rem);
+  }
+  header {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .updated {
+    font-size: 0.8rem;
+    color: var(--subtle);
+  }
+</style>

@@ -1,0 +1,229 @@
+---
+import { nav, site } from '../data/site';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href);
+---
+
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <path
+          d="M8 24 16 8l8 16"
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+        <circle cx="16" cy="8" r="3.2" fill="var(--text)"></circle>
+        <circle cx="8" cy="24" r="2.4" fill="var(--accent-bright)"></circle>
+        <circle cx="24" cy="24" r="2.4" fill="var(--accent-bright)"></circle>
+      </svg>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="links" aria-label="Main">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="menu">
+      <summary aria-label="Menu">
+        <Icon name="menu" class="open" />
+        <Icon name="close" class="shut" />
+      </summary>
+      <nav class="sheet" aria-label="Main, small screens">
+        <ul role="list">
+          <li>
+            <a href="/">Home</a>
+          </li>
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/contact/">Start a project</a>
+          </li>
+        </ul>
+      </nav>
+    </details>
+
+    <a class="btn btn--small cta" href="/contact/">
+      Start a project
+      <Icon name="arrow-right" />
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 240ms ease,
+      border-color 240ms ease;
+  }
+  /* Set by the page script once the visitor scrolls past the top. */
+  .site-header[data-stuck] {
+    background: rgb(5 8 15 / 0.78);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    backdrop-filter: saturate(140%) blur(14px);
+    border-bottom-color: var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mark {
+    flex: none;
+  }
+  .links ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+  }
+  .links a {
+    display: block;
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+  .links a[aria-current='page'] {
+    color: var(--text);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .links a:hover {
+      color: var(--text);
+      background: rgb(255 255 255 / 0.06);
+    }
+  }
+  /* Small screens: the links fold into a menu that works without script. */
+  .menu {
+    display: none;
+  }
+  .menu summary {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms var(--ease-out);
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu summary:active {
+    transform: scale(0.95);
+  }
+  .menu summary :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .menu :global(.shut),
+  .menu[open] :global(.open) {
+    display: none;
+  }
+  .menu[open] :global(.shut) {
+    display: block;
+  }
+  .sheet {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.5rem var(--gutter) 1.5rem;
+    background: rgb(5 8 15 / 0.97);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .sheet {
+      animation: sheet-in 220ms var(--ease-out);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .sheet ul {
+    margin: 0;
+  }
+  .sheet a {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .sheet a[aria-current='page'] {
+    color: var(--accent-bright);
+  }
+  @media (max-width: 42rem) {
+    .links {
+      display: none;
+    }
+    .menu {
+      display: block;
+    }
+    .bar {
+      gap: 0.6rem;
+    }
+    .cta {
+      padding-inline: 0.9rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .cta :global(svg) {
+      display: none;
+    }
+    .site-header:has(.menu[open]) {
+      background: rgb(5 8 15 / 0.97);
+    }
+  }
+  @media (max-width: 22.5rem) {
+    .brand span {
+      display: none;
+    }
+  }
+</style>

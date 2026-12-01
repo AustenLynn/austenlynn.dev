@@ -1,0 +1,593 @@
+---
+// The signature section: the text steps scroll, the stage on the right stays
+// pinned and shows the matching picture. On a phone the stage
+// is left out and the steps read as a list.
+const steps = [
+  {
+    n: '1',
+    title: 'Understand',
+    lead: 'We start with the problem, not the feature list.',
+    body: 'A call or a few messages about who will use the app, what they do today and what has to be true for this to be worth building. You get a short written brief back, in plain language.',
+  },
+  {
+    n: '2',
+    title: 'Design the system',
+    lead: 'You see how it will work before any of it is built.',
+    body: 'I sketch the screens and map how data moves: what lives in the browser, what the server does, what gets stored, and where devices or models plug in. We agree the scope and a fixed first milestone.',
+  },
+  {
+    n: '3',
+    title: 'Build in the open',
+    lead: 'A working link from the first week, updated as I go.',
+    body: 'Every change runs through automated tests and deploys itself, so what you click is always the real thing. You can try it, change your mind and steer while it is still cheap to change.',
+  },
+  {
+    n: '4',
+    title: 'Ship and hand over',
+    lead: 'It goes live, and it stays yours.',
+    body: 'The code lives in your repository and the hosting sits in your accounts. You get the documentation to run it without me, and I stay available for the next round if you want one.',
+  },
+];
+---
+
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="head stack" data-reveal>
+      <p class="eyebrow">Process</p>
+      <h2 class="h2" id="process-title">
+        From a rough idea to a <span class="serif">working</span> app, in four steps.
+      </h2>
+    </div>
+
+    <div class="story" data-story data-active="1">
+      <ol class="steps" role="list">
+        {steps.map((s) => (
+          <li class="step" data-story-step={s.n}>
+            <p class="count mono">
+              <span>0{s.n}</span> / 04
+            </p>
+            <h3 class="h3">{s.title}</h3>
+            <p class="lead">{s.lead}</p>
+            <p class="body">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="stage" aria-hidden="true">
+        <div class="stage-inner">
+          <!-- 1: the brief -->
+          <div class="panel panel--1" data-panel="1">
+            <div class="note n1">“Staff copy numbers between two spreadsheets every morning.”</div>
+            <div class="note n2">“Managers need it on their phones.”</div>
+            <div class="note n3">“It has to talk to the machines on the floor.”</div>
+            <div class="brief">
+              <span class="tag">Brief</span>
+              <span class="ln w80"></span>
+              <span class="ln w60"></span>
+              <span class="ln w70"></span>
+            </div>
+          </div>
+
+          <!-- 2: the system -->
+          <div class="panel panel--2" data-panel="2">
+            <div class="map">
+              <div class="box b-app">Web app</div>
+              <div class="box b-api">API</div>
+              <div class="box b-db">Database</div>
+              <div class="box b-dev dashed">Devices</div>
+              <svg viewBox="0 0 400 260" preserveAspectRatio="none">
+                <path d="M118 70 H 170"></path>
+                <path d="M282 70 H 300 V 70"></path>
+                <path d="M226 96 V 164"></path>
+                <path d="M282 70 H 330"></path>
+              </svg>
+            </div>
+            <div class="scope">
+              <span class="tag">Milestone 1</span>
+              <span class="tick"></span>
+              <span class="ln w70"></span>
+              <span class="tick"></span>
+              <span class="ln w50"></span>
+            </div>
+          </div>
+
+          <!-- 3: the build -->
+          <div class="panel panel--3" data-panel="3">
+            <div class="win">
+              <div class="win-bar">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span>preview.your-app.com</span>
+              </div>
+              <div class="win-body">
+                <span class="blk b1"></span>
+                <span class="blk b2"></span>
+                <span class="blk b3"></span>
+                <span class="blk b4"></span>
+              </div>
+            </div>
+            <ul class="checks" role="list">
+              <li>
+                <span class="ok"></span>tests passed
+              </li>
+              <li>
+                <span class="ok"></span>deployed
+              </li>
+              <li>
+                <span class="ok"></span>link updated
+              </li>
+            </ul>
+          </div>
+
+          <!-- 4: live -->
+          <div class="panel panel--4" data-panel="4">
+            <div class="live-card">
+              <span class="badge">
+                <i></i>Live
+              </span>
+              <p class="domain">your-app.com</p>
+              <div class="owned">
+                <span>Code</span>
+                <b>your repository</b>
+                <span>Hosting</span>
+                <b>your account</b>
+                <span>Docs</span>
+                <b>included</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .head {
+    max-width: 52rem;
+    --flow: 1.25rem;
+  }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .steps {
+    margin: 0;
+  }
+  /* Steps that are not current are quieter, but still pass contrast rules:
+     they change colour, not opacity. */
+  .step {
+    --head: var(--muted);
+    --copy: var(--subtle);
+    --mark: var(--subtle);
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 0.75rem;
+    min-height: 78svh;
+    padding-left: 1.5rem;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 5rem;
+    margin-top: -2.5rem;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleY(0.2);
+    opacity: 0.35;
+    transition:
+      transform 420ms var(--ease-out),
+      opacity 320ms ease;
+  }
+  .step[data-current] {
+    --head: var(--text);
+    --copy: var(--muted);
+    --mark: var(--accent-bright);
+  }
+  .step[data-current]::before {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  .step > * {
+    transition: color 320ms ease;
+  }
+  .count {
+    color: var(--subtle);
+    font-size: 0.8rem;
+  }
+  .count span {
+    color: var(--mark);
+    transition: color 320ms ease;
+  }
+  .step .h3,
+  .lead {
+    color: var(--head);
+  }
+  .lead {
+    font-size: var(--step-1);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .body {
+    color: var(--copy);
+    max-width: 30rem;
+  }
+
+  .stage {
+    position: sticky;
+    top: calc(var(--header-h) + 6svh);
+    height: min(34rem, 100svh - var(--header-h) - 12svh);
+    align-self: start;
+  }
+  .stage-inner {
+    position: relative;
+    height: 100%;
+    border-radius: 24px;
+    background:
+      radial-gradient(28rem 20rem at 70% 0%, rgb(79 140 255 / 0.22), transparent 70%),
+      radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      var(--bg-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  .panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+    filter: blur(4px);
+    transition:
+      opacity 260ms ease,
+      transform 420ms var(--ease-out),
+      filter 260ms ease;
+    pointer-events: none;
+  }
+  .story[data-active='1'] [data-panel='1'],
+  .story[data-active='2'] [data-panel='2'],
+  .story[data-active='3'] [data-panel='3'],
+  .story[data-active='4'] [data-panel='4'] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition-delay: 90ms;
+  }
+
+  .progress {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 1.5rem;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .progress span {
+    width: 1.6rem;
+    height: 3px;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.14);
+    transition: background-color 240ms ease;
+  }
+  .story[data-active='1'] .progress span:nth-child(-n + 1),
+  .story[data-active='2'] .progress span:nth-child(-n + 2),
+  .story[data-active='3'] .progress span:nth-child(-n + 3),
+  .story[data-active='4'] .progress span:nth-child(-n + 4) {
+    background: var(--accent);
+  }
+
+  /* shared bits */
+  .tag {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+  }
+  .ln {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+  }
+  .w50 {
+    width: 50%;
+  }
+  .w60 {
+    width: 60%;
+  }
+  .w70 {
+    width: 70%;
+  }
+  .w80 {
+    width: 80%;
+  }
+
+  /* 1: brief */
+  .panel--1 {
+    place-items: stretch;
+    align-content: center;
+    gap: 0.9rem;
+  }
+  .note {
+    max-width: 19rem;
+    padding: 0.8rem 1rem;
+    border-radius: 14px 14px 14px 4px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .n2 {
+    justify-self: end;
+    border-radius: 14px 14px 4px 14px;
+  }
+  .brief {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.6rem;
+    padding: 1.1rem;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+
+  /* 2: system map */
+  .panel--2 {
+    align-content: center;
+    gap: 1.25rem;
+  }
+  .map {
+    position: relative;
+    width: min(100%, 25rem);
+    aspect-ratio: 400 / 260;
+  }
+  .map svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .map path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 4 5;
+  }
+  .box {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 28%;
+    height: 20%;
+    border-radius: 10px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    font-size: 0.85rem;
+    font-weight: 500;
+    z-index: 1;
+  }
+  .box.dashed {
+    background: var(--bg-raised);
+    box-shadow: none;
+    outline: 1px dashed var(--accent-bright);
+  }
+  .b-app {
+    left: 1.5%;
+    top: 17%;
+  }
+  .b-api {
+    left: 42.5%;
+    top: 17%;
+  }
+  .b-db {
+    left: 42.5%;
+    top: 63%;
+  }
+  .b-dev {
+    left: 72%;
+    top: 63%;
+    width: 26.5%;
+  }
+  .scope {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.55rem 0.6rem;
+    width: min(100%, 25rem);
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .tick {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1.5px var(--accent-bright);
+  }
+
+  /* 3: build */
+  .panel--3 {
+    align-content: center;
+    gap: 1.1rem;
+  }
+  .win {
+    width: min(100%, 24rem);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      0 30px 60px -30px #000;
+    overflow: hidden;
+  }
+  .win-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+  .win-bar i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.16);
+  }
+  .win-bar span {
+    margin-left: 0.5rem;
+  }
+  .win-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    padding: 0.9rem;
+  }
+  .blk {
+    height: 3.2rem;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.07);
+  }
+  .b1 {
+    grid-column: 1 / -1;
+    height: 2rem;
+    background: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .b4 {
+    grid-column: 1 / -1;
+    height: 2.4rem;
+    outline: 1px dashed var(--line-strong);
+    background: transparent;
+  }
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .checks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .ok {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--mint);
+  }
+
+  /* 4: live */
+  .live-card {
+    display: grid;
+    gap: 1rem;
+    width: min(100%, 22rem);
+    padding: 1.5rem;
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--mint) 45%, transparent),
+      0 0 90px -30px var(--mint);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-self: start;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(95 224 177 / 0.14);
+    color: var(--mint);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+  .badge i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--mint);
+  }
+  .domain {
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .owned {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+  }
+  .owned span {
+    color: var(--muted);
+  }
+  .owned b {
+    font-weight: 500;
+    text-align: right;
+  }
+
+  /* One column: the stage is not pinned; steps are simply stacked. */
+  @media (max-width: 56rem) {
+    .story {
+      grid-template-columns: 1fr;
+    }
+    .stage {
+      display: none;
+    }
+    .step {
+      --head: var(--text);
+      --copy: var(--muted);
+      --mark: var(--accent-bright);
+      min-height: 0;
+      padding: 2rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .step::before {
+      display: none;
+    }
+  }
+
+  /* Without scripting nothing would mark a step current, so show them all. */
+  @media (scripting: none) {
+    .step {
+      --head: var(--text);
+      --copy: var(--muted);
+      --mark: var(--accent-bright);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel {
+      transform: none;
+      filter: none;
+    }
+  }
+</style>

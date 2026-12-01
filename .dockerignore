@@ -1,0 +1,16 @@
+node_modules
+dist
+.astro
+.git
+.github
+.superpowers
+.playwright-mcp
+infra
+functions
+docs
+tests
+scripts
+test-results
+playwright-report
+*.md
+.env*

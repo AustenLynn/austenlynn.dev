@@ -1,0 +1,307 @@
+---
+import Base from '../layouts/Base.astro';
+import Flow from '../components/Flow.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import type { FlowStep } from '../data/projects';
+
+const principles = [
+  {
+    title: 'Plain language',
+    body: 'You should always know what is being built, what it costs and what is left. No jargon in proposals, updates or handover notes.',
+  },
+  {
+    title: 'Working software early',
+    body: 'A link you can click beats a progress report. The first working version arrives early and gets better in small, visible steps.',
+  },
+  {
+    title: 'Tested, so it keeps working',
+    body: 'Automated tests run on every change. That is what lets a project move fast in month three without breaking what shipped in month one.',
+  },
+  {
+    title: 'Yours to keep',
+    body: 'Your repository, your hosting accounts, your documentation. You can take the project to anyone else at any time.',
+  },
+];
+
+const toolbox = [
+  { group: 'Front end', items: ['TypeScript', 'Angular', 'React', 'Astro', 'HTML and CSS'] },
+  { group: 'Back end', items: ['Python', 'Django', 'FastAPI', 'Node.js', 'PostgreSQL'] },
+  { group: 'Infrastructure', items: ['AWS', 'Terraform', 'Docker', 'GitHub Actions', 'Nginx'] },
+  {
+    group: 'Beyond the browser',
+    items: ['C', 'WebSocket and WebRTC', 'ESP32', 'Flutter', 'scikit-learn'],
+  },
+];
+
+const pipeline: FlowStep[] = [
+  { label: 'Commit', note: 'pushed to GitHub', kind: 'person' },
+  { label: 'Checks', note: 'types, tests, build' },
+  { label: 'Image', note: 'Nginx and static files' },
+  { label: 'Lightsail', note: 'container service' },
+  { label: 'You', note: 'reading this page', kind: 'person' },
+];
+---
+
+<Base
+  title="About"
+  description="Austen Lynn is a freelance developer who builds web apps end to end: interface, API, data, hosting, and the hardware or machine learning behind them when a project needs it."
+>
+  <header class="wrap head">
+    <p class="eyebrow" data-reveal>
+      About
+    </p>
+    <h1 class="display" data-reveal style="--i:1">
+      An engineer who likes the <span class="serif">whole</span> problem.
+    </h1>
+  </header>
+
+  <section class="wrap intro">
+    <div class="text" data-reveal>
+      <p>
+        I’m Austen Lynn, a freelance developer. I build web apps from the first sketch to the server
+        they run on, and I am most useful on projects where the app has to connect to something
+        beyond a database: a machine, a sensor, a live video feed, a model.
+      </p>
+      <p>
+        My background is in engineering, so I am as comfortable in a real-time C program or a
+        training script as I am in a component library. Most web developers stop at the edge of the
+        browser. I enjoy what is on the other side of it.
+      </p>
+      <p>
+        I work alone, which means you talk to the person doing the work. For larger projects I am
+        happy to work alongside your team or other specialists.
+      </p>
+      <a class="text-link" href={site.github} rel="me noopener">
+        See my code on GitHub
+        <Icon name="arrow-up-right" />
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-title">
+    <div class="stack" data-reveal>
+      <p class="eyebrow">How I work</p>
+      <h2 class="h2" id="how-title">
+        Four things you can <span class="serif">count on.</span>
+      </h2>
+    </div>
+    <ol class="principles" role="list">
+      {principles.map((p, i) => (
+        <li data-reveal style={`--i:${i % 2}`}>
+          <span class="num mono">0{i + 1}</span>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="tools-title">
+    <div class="stack" data-reveal>
+      <p class="eyebrow">Toolbox</p>
+      <h2 class="h2" id="tools-title">
+        What I reach for.
+      </h2>
+      <p class="lede">
+        Tools serve the project, not the other way round. These are the ones I have shipped real
+        work with.
+      </p>
+    </div>
+    <dl class="toolbox">
+      {toolbox.map((t, i) => (
+        <div data-reveal style={`--i:${i}`}>
+          <dt>{t.group}</dt>
+          <dd>
+            <ul class="chips">
+              {t.items.map((item) => (
+                <li class="chip">{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap section" id="this-site" aria-labelledby="site-title">
+    <div class="stack" data-reveal>
+      <p class="eyebrow">This site</p>
+      <h2 class="h2" id="site-title">
+        Built the way I would build <span class="serif">yours.</span>
+      </h2>
+      <p class="lede">
+        This site is a small example of the same practice: its hosting is described as code, every
+        change is checked automatically, and a release is one merge.
+      </p>
+    </div>
+    <div class="board" data-reveal>
+      <Flow
+        steps={pipeline}
+        label="How this site is deployed"
+        caption="A change is pushed, checked, packed into a container image and released to AWS Lightsail without anyone logging in to a server."
+      />
+    </div>
+    <ul class="site-facts" role="list" data-reveal>
+      <li>
+        <Icon name="check" />
+        <span>No cookies, analytics or third-party scripts.</span>
+      </li>
+      <li>
+        <Icon name="check" />
+        <span>Pages are plain HTML and work with scripting turned off.</span>
+      </li>
+      <li>
+        <Icon name="check" />
+        <span>Animations respect the reduced-motion setting.</span>
+      </li>
+      <li>
+        <Icon name="check" />
+        <span>
+          The{' '}
+          <a href={site.repo} rel="noopener">
+            source code
+          </a>{' '}
+          is public, infrastructure included.
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(3rem, 2rem + 5vw, 6rem);
+  }
+  .head h1 {
+    margin-top: 1.5rem;
+    max-width: 16ch;
+  }
+  .intro {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  }
+  .text {
+    grid-column: 2;
+    display: grid;
+    gap: 1.4rem;
+    justify-items: start;
+    max-width: 42rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .text p:first-child {
+    color: var(--text);
+  }
+  .stack {
+    --flow: 1.25rem;
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .principles li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .principles .num {
+    color: var(--accent-bright);
+    font-size: 0.8rem;
+  }
+  .principles h3 {
+    font-size: var(--step-2);
+    line-height: 1.1;
+  }
+  .principles p {
+    color: var(--muted);
+    max-width: 30rem;
+  }
+
+  .toolbox {
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .toolbox > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    align-items: center;
+    gap: 1rem 4rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbox dt {
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .toolbox dd {
+    margin: 0;
+  }
+  .toolbox .chip {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.85rem;
+  }
+
+  .board {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    border-radius: 24px;
+    background:
+      radial-gradient(36rem 20rem at 85% 0%, rgb(79 140 255 / 0.2), transparent 70%),
+      radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      var(--bg-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition:
+      opacity 560ms var(--ease-out),
+      transform 560ms var(--ease-out);
+  }
+  .site-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 3rem;
+    margin: 2.5rem 0 0;
+  }
+  .site-facts li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: 0.8rem;
+    color: var(--muted);
+  }
+  .site-facts :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.2rem;
+    color: var(--mint);
+  }
+  .site-facts a {
+    color: var(--text);
+  }
+
+  @media (max-width: 52rem) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+    .text {
+      grid-column: 1;
+    }
+    .principles,
+    .site-facts,
+    .toolbox > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

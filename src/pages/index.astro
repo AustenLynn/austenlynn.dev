@@ -1,0 +1,365 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import ProcessStory from '../components/ProcessStory.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+import { faqs } from '../data/faq';
+
+const services = [
+  {
+    title: 'Web apps and dashboards',
+    body: 'Customer-facing products and internal tools, from the first screen to the database behind it.',
+    proof: { label: 'EVAMED', href: '/work/evamed/' },
+  },
+  {
+    title: 'Rescuing existing software',
+    body: 'Slow, fragile or abandoned codebases brought up to date, tested and made safe to change again.',
+    proof: { label: 'EVAMED', href: '/work/evamed/' },
+  },
+  {
+    title: 'Making complex tools simple',
+    body: 'Interfaces that turn expert-only software into something the rest of the team can use.',
+    proof: { label: 'VisualNmap', href: '/work/visualnmap/' },
+  },
+  {
+    title: 'Real-time and connected devices',
+    body: 'Apps that talk to hardware as it happens: sensors, machines, radios, live video.',
+    proof: { label: 'Drone ground control', href: '/work/drone-ground-control/' },
+  },
+  {
+    title: 'Machine learning features',
+    body: 'Predictions and classification built into a product, with honest measurement of how well they work.',
+    proof: { label: 'Beyond the browser', href: '/work/beyond-the-browser/' },
+  },
+  {
+    title: 'Deployment you can trust',
+    body: 'Hosting described as code, automated tests and one-step releases, set up in your own accounts.',
+    proof: { label: 'How this site ships', href: '/about/#this-site' },
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Base description={site.description} jsonLd={[faqLd]}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>
+        Freelance web app developer
+      </p>
+      <h1 class="display" data-reveal style="--i:1">
+        Web apps that work with the <span class="serif">real world.</span>
+      </h1>
+      <div class="hero-row" data-reveal style="--i:2">
+        <p class="lede">
+          I’m Austen Lynn. I design, build and ship web apps, and when a project needs them, the
+          real-time systems, hardware links and machine learning behind the screen.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/contact/">
+            Start a project
+            <Icon name="arrow-right" />
+          </a>
+          <a class="btn btn--ghost" href="#work">
+            See the work
+          </a>
+        </div>
+      </div>
+      <HeroVisual />
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">Selected work</p>
+          <h2 class="h2" id="work-title">
+            Four projects, shown as <span class="serif">systems.</span>
+          </h2>
+        </div>
+        <p class="muted aside">
+          Each diagram is the real path data takes through the project, from the person using it to
+          whatever sits at the other end.
+        </p>
+      </div>
+      <div class="cards">
+        {projects.map((p) => (
+          <WorkCard project={p} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">What I can build for you</p>
+          <h2 class="h2" id="services-title">
+            One person, the <span class="serif">whole</span> stack.
+          </h2>
+        </div>
+        <p class="muted aside">
+          You talk to the person who writes the code, sets up the hosting and answers when something
+          breaks.
+        </p>
+      </div>
+      <ul class="services" role="list">
+        {services.map((s, i) => (
+          <li data-reveal style={`--i:${i % 3}`}>
+            <span class="num mono">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            <a class="proof" href={s.proof.href}>
+              <span class="visually-hidden">Example: </span>
+              {s.proof.label}
+              <Icon name="arrow-up-right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ProcessStory />
+
+  <section class="section" id="questions" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2 class="h2" id="faq-title">
+          Before you <span class="serif">ask.</span>
+        </h2>
+      </div>
+      <div class="faqs" data-reveal style="--i:1">
+        {faqs.map((f) => (
+          <details>
+            <summary>
+              <span>{f.q}</span>
+              <span class="plus" aria-hidden="true" />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(3rem, 2rem + 6vw, 7rem);
+    padding-bottom: clamp(2rem, 4vw, 4rem);
+  }
+  .hero h1 {
+    margin-top: 1.5rem;
+    max-width: 14ch;
+  }
+  .hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem 3rem;
+    margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  }
+  .hero-row .lede {
+    flex: 1 1 24rem;
+    max-width: 36rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.5rem 4rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .head .stack {
+    --flow: 1.25rem;
+  }
+  .aside {
+    max-width: 26rem;
+    justify-self: end;
+  }
+
+  .cards {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .services li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition:
+      opacity 560ms var(--ease-out),
+      transform 560ms var(--ease-out),
+      background-color 240ms ease;
+  }
+  .services .num {
+    color: var(--accent-bright);
+    font-size: 0.8rem;
+  }
+  .services h3 {
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .services p {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .proof {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    justify-self: start;
+    margin-top: 0.5rem;
+    min-height: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+  .proof :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+    transition: transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .services li:hover {
+      background: rgb(255 255 255 / 0.025);
+    }
+    .proof:hover {
+      color: var(--accent-bright);
+    }
+    .proof:hover :global(svg) {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+  .faq-grid .stack {
+    --flow: 1.25rem;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .faqs {
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+    transition: color 160ms ease;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .plus {
+    position: relative;
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .plus::before,
+  .plus::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: var(--accent-bright);
+    transition: transform 240ms var(--ease-out);
+  }
+  .plus::after {
+    transform: rotate(90deg);
+  }
+  details[open] .plus::after {
+    transform: rotate(0deg);
+  }
+  details p {
+    padding: 0 3rem 1.5rem 0;
+    color: var(--muted);
+    max-width: 42rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover {
+      color: var(--accent-bright);
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .head,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+    .aside {
+      justify-self: start;
+    }
+    .faq-grid .stack {
+      position: static;
+    }
+    .services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 36rem) {
+    .services {
+      grid-template-columns: 1fr;
+    }
+    .actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

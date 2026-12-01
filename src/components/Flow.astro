@@ -1,0 +1,227 @@
+---
+// A system diagram built from HTML, not an image: it stays sharp, reads in
+// order to a screen reader, and turns from a row into a column on a phone.
+// A streak of light travels the links to show which way data moves.
+import type { FlowStep, FlowNode } from '../data/projects';
+
+interface Props {
+  steps: FlowStep[];
+  caption?: string;
+  /** compact removes notes, for cards */
+  compact?: boolean;
+  label: string;
+}
+const { steps, caption, compact = false, label } = Astro.props;
+const asList = (step: FlowStep): FlowNode[] => (Array.isArray(step) ? step : [step]);
+---
+
+<figure class:list={['flow', { compact }]} data-live>
+  <ol class="track" role="list" aria-label={label}>
+    {steps.map((step, i) => (
+      <li class="step" style={`--n:${i}`}>
+        {i > 0 && <span class="link" aria-hidden="true" />}
+        <div class:list={['nodes', { group: Array.isArray(step) }]}>
+          {asList(step).map((node) => (
+            <div class="node" data-kind={node.kind ?? 'software'}>
+              <span class="label">{node.label}</span>
+              {!compact && node.note && <span class="note">{node.note}</span>}
+            </div>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .flow {
+    --cycle: 4.2s;
+    --hop: 0.42s;
+    container-type: inline-size;
+  }
+  .track {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .step:first-child {
+    flex: 0 0 auto;
+  }
+
+  .link {
+    position: relative;
+    flex: 1 1 1.5rem;
+    min-width: 1.25rem;
+    height: 1px;
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+  /* The link is 1px tall; the streak sits on a taller box so it can glow. */
+  .link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 20%, var(--tint) 50%, transparent 80%);
+    transform: translateX(-101%);
+    animation: flow-x var(--cycle) linear infinite;
+    animation-delay: calc(var(--n) * var(--hop));
+  }
+
+  .nodes {
+    display: grid;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .nodes.group {
+    padding: 0.5rem;
+    border-radius: calc(var(--radius-sm) + 0.5rem);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .node {
+    position: relative;
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    white-space: nowrap;
+  }
+  .node[data-kind='hardware'] {
+    background: transparent;
+    box-shadow: none;
+    outline: 1px dashed color-mix(in srgb, var(--tint) 55%, transparent);
+    outline-offset: -1px;
+  }
+  .node[data-kind='person'] {
+    border-radius: 999px;
+    padding-inline: 1.15rem;
+    background: color-mix(in srgb, var(--tint) 14%, var(--surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 45%, transparent);
+  }
+  /* A soft flash as the streak arrives. Opacity only, so it stays cheap. */
+  .node::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px var(--tint),
+      0 0 22px -4px var(--tint);
+    opacity: 0;
+    animation: flow-ping var(--cycle) linear infinite;
+    animation-delay: calc(var(--n) * var(--hop));
+    pointer-events: none;
+  }
+  .label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .compact .node {
+    padding: 0.5rem 0.75rem;
+  }
+  .compact .label {
+    font-size: 0.85rem;
+  }
+
+  figcaption {
+    margin-top: 1.5rem;
+    max-width: 40rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  @keyframes flow-x {
+    0% {
+      transform: translateX(-101%);
+    }
+    14%,
+    100% {
+      transform: translateX(101%);
+    }
+  }
+  @keyframes flow-y {
+    0% {
+      transform: translateY(-101%);
+    }
+    14%,
+    100% {
+      transform: translateY(101%);
+    }
+  }
+  @keyframes flow-ping {
+    0%,
+    8% {
+      opacity: 0;
+    }
+    14% {
+      opacity: 0.9;
+    }
+    34%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* When the diagram cannot fit in a row, it becomes a column. */
+  @container (max-width: 44rem) {
+    .track {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .step {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .link {
+      flex: none;
+      align-self: center;
+      width: 1px;
+      min-width: 0;
+      height: 1.75rem;
+    }
+    .link::after {
+      background: linear-gradient(180deg, transparent 20%, var(--tint) 50%, transparent 80%);
+      transform: translateY(-101%);
+      animation-name: flow-y;
+    }
+    .nodes {
+      justify-items: stretch;
+    }
+    .node {
+      white-space: normal;
+      text-align: center;
+      justify-items: center;
+    }
+  }
+
+  /* Loops rest while off screen (the page script toggles data-running). */
+  @media (scripting: enabled) {
+    .flow:not([data-running]) .link::after,
+    .flow:not([data-running]) .node::after {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link::after,
+    .node::after {
+      animation: none;
+    }
+  }
+</style>

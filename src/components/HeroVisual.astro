@@ -1,0 +1,454 @@
+---
+// An illustration of the kind of thing I build: one app window, wired to the
+// systems behind it. Purely decorative, so it is hidden from screen readers.
+const satellites = [
+  { id: 'sensor', label: 'Sensor', note: 'live data in' },
+  { id: 'api', label: 'API', note: 'your rules' },
+  { id: 'db', label: 'Database', note: 'kept safe' },
+  { id: 'model', label: 'Model', note: 'predictions' },
+];
+const bars = [38, 52, 44, 68, 59, 83, 71, 94];
+---
+
+<div class="hero-visual" aria-hidden="true" data-live>
+  <div class="tilt">
+    <svg class="wires" viewBox="0 0 1200 520" preserveAspectRatio="none">
+      <path id="w-sensor" d="M120 120 C 240 120, 230 200, 331 200" />
+      <path id="w-api" d="M120 400 C 240 400, 230 320, 331 320" />
+      <path id="w-db" d="M1080 120 C 960 120, 970 200, 869 200" />
+      <path id="w-model" d="M1080 400 C 960 400, 970 320, 869 320" />
+      <line x1="0" y1="0" x2="0.01" y2="0" class="pulse p1">
+        <animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.4s">
+          <mpath href="#w-sensor"></mpath>
+        </animateMotion>
+      </line>
+      <line x1="0" y1="0" x2="0.01" y2="0" class="pulse p2">
+        <animateMotion dur="3.1s" repeatCount="indefinite" begin="-1.9s">
+          <mpath href="#w-api"></mpath>
+        </animateMotion>
+      </line>
+      <line x1="0" y1="0" x2="0.01" y2="0" class="pulse p3">
+        <animateMotion
+          dur="2.9s"
+          repeatCount="indefinite"
+          begin="-1.2s"
+          keyPoints="1;0"
+          keyTimes="0;1"
+          calcMode="linear"
+        >
+          <mpath href="#w-db"></mpath>
+        </animateMotion>
+      </line>
+      <line x1="0" y1="0" x2="0.01" y2="0" class="pulse p4">
+        <animateMotion
+          dur="3.4s"
+          repeatCount="indefinite"
+          begin="-2.6s"
+          keyPoints="1;0"
+          keyTimes="0;1"
+          calcMode="linear"
+        >
+          <mpath href="#w-model"></mpath>
+        </animateMotion>
+      </line>
+    </svg>
+
+    {satellites.map((s) => (
+      <div class={`sat sat--${s.id}`}>
+        <span class="sat-dot" />
+        <span>
+          <b>{s.label}</b>
+          <i>{s.note}</i>
+        </span>
+      </div>
+    ))}
+
+    <div class="window">
+      <div class="chrome">
+        <span class="lights">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span class="url">
+          <span class="lock"></span>your-app.com/overview
+        </span>
+        <span class="live">
+          <i></i>live
+        </span>
+      </div>
+      <div class="body">
+        <div class="side">
+          <span class="s on"></span>
+          <span class="s"></span>
+          <span class="s"></span>
+          <span class="s short"></span>
+        </div>
+        <div class="main">
+          <div class="tiles">
+            <div class="tile">
+              <span class="k">Devices online</span>
+              <span class="v">24</span>
+            </div>
+            <div class="tile">
+              <span class="k">Response time</span>
+              <span class="v">
+                82<small>ms</small>
+              </span>
+            </div>
+            <div class="tile">
+              <span class="k">Checks passing</span>
+              <span class="v ok">
+                100<small>%</small>
+              </span>
+            </div>
+          </div>
+          <div class="chart">
+            <div class="bars">
+              {bars.map((h, i) => (
+                <span style={`--h:${h}%;--i:${i}`} />
+              ))}
+            </div>
+            <svg class="line" viewBox="0 0 400 120" preserveAspectRatio="none">
+              <path
+                pathLength="1"
+                d="M0 96 C 40 92, 60 70, 100 74 S 160 40, 200 52 S 270 20, 310 30 S 370 10, 400 14"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hero-visual {
+    position: relative;
+    margin-top: clamp(3rem, 2rem + 5vw, 6rem);
+    perspective: 1600px;
+  }
+  .tilt {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-block: 2rem;
+    transform-origin: 50% 0;
+    transform: rotateX(14deg) scale(0.96);
+  }
+  /* The window straightens as it scrolls into the middle of the screen. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tilt {
+        animation: settle linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: rotateX(22deg) scale(0.92);
+    }
+    to {
+      transform: rotateX(0deg) scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tilt {
+      transform: none;
+    }
+  }
+
+  .window {
+    position: relative;
+    width: min(100%, 34rem);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #111a2e, #0b1222);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      0 40px 90px -30px rgb(0 0 0 / 0.9),
+      0 0 140px -30px rgb(79 140 255 / 0.55);
+    overflow: hidden;
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .lights {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .lights i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.16);
+  }
+  .url {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 1;
+    min-width: 0;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.05);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lock {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 2px;
+    background: var(--mint);
+    flex: none;
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--mint);
+  }
+  .live i {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--mint);
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  .body {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    min-height: 15rem;
+  }
+  .side {
+    display: grid;
+    align-content: start;
+    gap: 0.55rem;
+    padding: 1rem 0.8rem;
+    border-right: 1px solid var(--line);
+  }
+  .s {
+    height: 0.55rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+  }
+  .s.on {
+    background: var(--accent);
+  }
+  .s.short {
+    width: 60%;
+  }
+  .main {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem;
+    min-width: 0;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .tile {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.6rem 0.65rem;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.04);
+    box-shadow: inset 0 0 0 1px var(--line);
+    min-width: 0;
+  }
+  .k {
+    font-size: 0.62rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .v {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .v small {
+    margin-left: 0.1rem;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+  .v.ok {
+    color: var(--mint);
+  }
+  .chart {
+    position: relative;
+    height: 7rem;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.03);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  .bars {
+    position: absolute;
+    inset: 0.7rem 0.8rem 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 6%;
+  }
+  .bars span {
+    flex: 1;
+    height: var(--h);
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(to top, rgb(79 140 255 / 0.05), rgb(79 140 255 / 0.4));
+    transform-origin: 50% 100%;
+    animation: grow 700ms var(--ease-out) both;
+    animation-delay: calc(500ms + var(--i) * 45ms);
+  }
+  .line {
+    position: absolute;
+    inset: 0.7rem 0.8rem 0.4rem;
+    width: calc(100% - 1.6rem);
+    height: calc(100% - 1.1rem);
+    overflow: visible;
+  }
+  .line path {
+    fill: none;
+    stroke: var(--accent-bright);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.4s var(--ease-in-out) 0.7s forwards;
+  }
+
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .wires path {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.16);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 3 5;
+  }
+  .wires .pulse {
+    stroke: var(--accent-bright);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: none;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 6px var(--accent));
+  }
+
+  .sat {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.9rem 0.55rem 0.7rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    font-size: 0.85rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .sat b {
+    display: block;
+    font-weight: 500;
+  }
+  .sat i {
+    display: block;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+  .sat-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgb(79 140 255 / 0.2);
+  }
+  .sat--sensor {
+    left: 0;
+    top: 16%;
+  }
+  .sat--api {
+    left: 0;
+    bottom: 16%;
+  }
+  .sat--db {
+    right: 0;
+    top: 16%;
+  }
+  .sat--model {
+    right: 0;
+    bottom: 16%;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0.05);
+      opacity: 0;
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Below this width the satellites and wires would crowd the window. */
+  @media (max-width: 62rem) {
+    .wires,
+    .sat {
+      display: none;
+    }
+    .tilt {
+      padding-block: 0;
+    }
+  }
+  @media (max-width: 30rem) {
+    .body {
+      grid-template-columns: 1fr;
+    }
+    .side {
+      display: none;
+    }
+  }
+
+  @media (scripting: enabled) {
+    .hero-visual:not([data-running]) .live i {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse {
+      display: none;
+    }
+    .line path {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

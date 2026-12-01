@@ -1,0 +1,34 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+*.tfvars
+!*.tfvars.example
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+infra/build/
+
+# tooling and local scratch
+.superpowers/
+.playwright-mcp/
+test-results/
+playwright-report/
+.DS_Store
+.idea/
+
+# names the state bucket, which includes the AWS account id
+infra/backend.hcl

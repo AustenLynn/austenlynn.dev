@@ -1,0 +1,187 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the older run pointless, except on
+# main, where cancelling could stop a deploy half way; those runs queue.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  NODE_VERSION: '24'
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  site:
+    name: site (types, tests, build, browser checks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Formatting
+        run: npm run format:check
+
+      - name: Type check
+        run: npm run check
+
+      - name: Contact function tests
+        run: npm run test:functions
+
+      # The browser tests intercept this address, so nothing real is called.
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: http://localhost:4322
+          PUBLIC_CONTACT_ENDPOINT: https://contact-endpoint.test/
+
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser and accessibility checks
+        run: npm run test:e2e
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
+  infra:
+    name: infra (terraform fmt, validate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - run: terraform fmt -check -recursive infra
+      - run: terraform -chdir=infra init -backend=false -input=false
+      - run: terraform -chdir=infra validate
+
+  image:
+    name: image (build, run, smoke test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: >
+          docker build
+          --build-arg SITE_URL=http://localhost:8080
+          --build-arg PUBLIC_CONTACT_ENDPOINT=https://contact-endpoint.test/
+          -t site:test .
+
+      - name: Run
+        run: |
+          docker run -d --name site -p 8080:8080 site:test
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:8080/healthz && exit 0
+            sleep 1
+          done
+          docker logs site
+          exit 1
+
+      - name: Smoke test
+        run: bash scripts/smoke.sh http://localhost:8080
+
+      - name: Logs
+        if: always()
+        run: docker logs site
+
+  deploy:
+    name: deploy to Lightsail
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [site, infra, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    permissions:
+      contents: read
+      id-token: write # lets the job log in to AWS without stored keys
+    env:
+      SERVICE: ${{ vars.LIGHTSAIL_SERVICE }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      PUBLIC_CONTACT_ENDPOINT: ${{ vars.PUBLIC_CONTACT_ENDPOINT }}
+      CONTACT_FUNCTION: ${{ vars.CONTACT_FUNCTION }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Install the Lightsail container plugin
+        run: |
+          sudo curl -fsSL "https://s3.us-west-2.amazonaws.com/lightsailctl/latest/linux-amd64/lightsailctl" \
+            -o /usr/local/bin/lightsailctl
+          sudo chmod +x /usr/local/bin/lightsailctl
+
+      - name: Build the image
+        run: >
+          docker build
+          --build-arg "SITE_URL=$SITE_URL"
+          --build-arg "PUBLIC_CONTACT_ENDPOINT=$PUBLIC_CONTACT_ENDPOINT"
+          -t "site:$GITHUB_SHA" .
+
+      - name: Push the image to Lightsail
+        id: push
+        run: |
+          aws lightsail push-container-image \
+            --service-name "$SERVICE" --label site --image "site:$GITHUB_SHA" | tee push.log
+          # The plugin prints the name to deploy, for example ":my-service.site.4".
+          image="$(grep -oE ':[A-Za-z0-9-]+\.site\.[0-9]+' push.log | tail -1)"
+          if [ -z "$image" ]; then echo "could not read the pushed image name"; exit 1; fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
+      - name: Roll out
+        env:
+          IMAGE: ${{ steps.push.outputs.image }}
+        run: |
+          aws lightsail create-container-service-deployment \
+            --service-name "$SERVICE" \
+            --containers "{\"site\":{\"image\":\"$IMAGE\",\"ports\":{\"8080\":\"HTTP\"}}}" \
+            --public-endpoint '{"containerName":"site","containerPort":8080,"healthCheck":{"path":"/healthz","successCodes":"200","intervalSeconds":10,"timeoutSeconds":5,"healthyThreshold":2,"unhealthyThreshold":3}}' \
+            --query 'containerService.nextDeployment.state' --output text
+
+      - name: Wait for the new version to go live
+        run: |
+          for i in $(seq 1 90); do
+            read -r state next <<<"$(aws lightsail get-container-services --service-name "$SERVICE" \
+              --query 'containerServices[0].[state,nextDeployment.state]' --output text)"
+            echo "service: $state, next deployment: $next"
+            if [ "$next" = "FAILED" ]; then echo "deployment failed"; exit 1; fi
+            if [ "$state" = "RUNNING" ] && [ "$next" = "None" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "timed out waiting for the deployment"
+          exit 1
+
+      - name: Check the live site
+        run: bash scripts/smoke.sh "$SITE_URL" live
+
+      - name: Update the contact function code
+        run: |
+          cd functions/contact
+          zip -q -j ../../contact.zip index.mjs logic.mjs
+          cd ../..
+          aws lambda update-function-code --function-name "$CONTACT_FUNCTION" \
+            --zip-file fileb://contact.zip --query 'LastUpdateStatus' --output text

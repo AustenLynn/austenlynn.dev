@@ -1,0 +1,61 @@
+# Nginx site config. The official image fills in ${CONTACT_ORIGIN} at start-up
+# (envsubst on /etc/nginx/templates); every other $variable is left alone.
+
+# How long browsers may keep each kind of file.
+map $uri $site_expires {
+  default                 -1;      # HTML: always revalidate
+  ~^/_astro/              max;     # fingerprinted file names never change
+  ~^/fonts/               30d;
+  ~^/og/                  7d;
+  ~\.(?:png|ico|svg|webmanifest)$  7d;
+}
+
+server {
+  listen 8080;
+  listen [::]:8080;
+  server_name _;
+
+  root /usr/share/nginx/html;
+  index index.html;
+  charset utf-8;
+
+  # Keep redirects relative: the public address belongs to the load balancer.
+  absolute_redirect off;
+  server_tokens off;
+
+  # No record of visits is kept (see the privacy notice). Errors still log.
+  access_log off;
+
+  gzip on;
+  gzip_vary on;
+  gzip_min_length 512;
+  gzip_comp_level 6;
+  gzip_types text/css application/javascript application/json application/manifest+json
+             image/svg+xml text/plain application/xml text/xml;
+
+  expires $site_expires;
+
+  # Security headers, on every response including errors.
+  add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${CONTACT_ORIGIN}; form-action 'self' ${CONTACT_ORIGIN}; manifest-src 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+  add_header Strict-Transport-Security "max-age=63072000" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header X-Frame-Options "DENY" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" always;
+  add_header Cross-Origin-Opener-Policy "same-origin" always;
+
+  # Health check for the container service.
+  location = /healthz {
+    default_type text/plain;
+    return 200 "ok\n";
+  }
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+
+  error_page 404 /404.html;
+  location = /404.html {
+    internal;
+  }
+}
