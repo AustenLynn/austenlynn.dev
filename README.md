@@ -5,6 +5,8 @@ built with [Astro](https://astro.build), served by Nginx from a container on
 AWS Lightsail, with the infrastructure in Terraform and releases through
 GitHub Actions.
 
+![The home page: a dark, blue-toned hero reading “Web apps that work with the real world.”](docs/preview.jpg)
+
 ```
 commit ─▶ GitHub Actions ─▶ container image ─▶ Lightsail container service ─▶ visitor
               │ types, tests, browser + accessibility checks

@@ -195,6 +195,14 @@ import Icon from './Icon.astro';
     color: var(--muted);
   }
 
+  /* High-contrast mode removes box-shadows, so fields get a real border. */
+  @media (forced-colors: active) {
+    input,
+    textarea {
+      border: 1px solid FieldText;
+    }
+  }
+
   @media (max-width: 40rem) {
     .row {
       grid-template-columns: 1fr;

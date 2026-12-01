@@ -476,3 +476,66 @@ svg {
 .prose a {
   color: var(--accent-bright);
 }
+
+/* ---------- forced colours (Windows high contrast) ----------
+   Borders here are drawn with box-shadow, which this mode removes, so real
+   borders are restored for anything that needs an edge to be understood. */
+@media (forced-colors: active) {
+  .btn,
+  .chip,
+  input,
+  textarea,
+  summary,
+  [class*='card'],
+  [class*='node'],
+  [class*='panel'],
+  [class*='board'],
+  [class*='visual'],
+  [class*='band'],
+  [class*='pill'],
+  [class*='tok'] {
+    border: 1px solid CanvasText;
+  }
+  .btn {
+    border-color: ButtonText;
+  }
+  body::before {
+    display: none;
+  }
+}
+
+/* ---------- print ---------- */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+  body::before,
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .hero-visual,
+  .marquee,
+  .cta {
+    display: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .muted,
+  .lede,
+  .prose {
+    color: #222;
+  }
+  .serif {
+    color: #000;
+  }
+  a {
+    text-decoration: underline;
+  }
+}

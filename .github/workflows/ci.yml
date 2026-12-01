@@ -3,6 +3,8 @@ name: ci
 on:
   push:
     branches: [main]
+    # Notes and the README do not change the site, so they do not deploy.
+    paths-ignore: ['docs/**', '**.md', 'LICENSE']
   pull_request:
   workflow_dispatch:
 
