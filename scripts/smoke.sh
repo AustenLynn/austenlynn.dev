@@ -18,10 +18,39 @@ check() { # description, command...
   fi
 }
 
+# Responses are captured before matching. Piping curl straight into
+# `grep -q` can fail under pipefail when grep exits on an early match.
 status() { curl -s -o /dev/null -m 20 -w '%{http_code}' "$1"; }
+headers() { curl -s -o /dev/null -m 20 -D - "$@" | tr -d '\r'; }
 is() { [ "$(status "$1")" = "$2" ]; }
-has_header() { curl -s -o /dev/null -m 20 -D - "$1" | tr -d '\r' | grep -qiE "$2"; }
-body_has() { curl -s -m 20 "$1" | grep -q "$2"; }
+has_header() {
+  local found
+  found="$(headers "$1")"
+  grep -qiE "$2" <<<"$found"
+}
+lacks_header() {
+  local found
+  found="$(headers "$1")"
+  ! grep -qiE "$2" <<<"$found"
+}
+body_has() {
+  local body
+  body="$(curl -s -m 20 "$1")"
+  grep -q "$2" <<<"$body"
+}
+asset_cached() {
+  local page asset found
+  page="$(curl -s -m 20 "$BASE/")"
+  asset="$(grep -oE '/_astro/[^"]+\.css' <<<"$page" | head -1)"
+  [ -n "$asset" ] || return 1
+  found="$(headers "$BASE$asset")"
+  grep -qiE '^cache-control: public, max-age=31536000, immutable' <<<"$found"
+}
+compressed() {
+  local found
+  found="$(headers -H 'accept-encoding: gzip' "$BASE/")"
+  grep -qiE '^content-encoding: gzip' <<<"$found"
+}
 
 for path in / /work/ /work/evamed/ /about/ /contact/ /privacy/ /terms/ /robots.txt /sitemap-index.xml /.well-known/security.txt /og/default.png /fonts/geist.woff2; do
   check "200 $path" is "$BASE$path" 200
@@ -37,17 +66,20 @@ check "nosniff" has_header "$BASE/" "^x-content-type-options: nosniff"
 check "frame protection" has_header "$BASE/" "^x-frame-options: DENY"
 check "referrer policy" has_header "$BASE/" "^referrer-policy: strict-origin-when-cross-origin"
 check "strict transport security" has_header "$BASE/" "^strict-transport-security: max-age="
-check "no server version" bash -c "! curl -s -o /dev/null -D - '$BASE/' | grep -qiE '^server: nginx/'"
-check "no cookies set" bash -c "! curl -s -o /dev/null -D - '$BASE/' | grep -qi '^set-cookie'"
+check "no server version" lacks_header "$BASE/" "^server: nginx/"
+check "no cookies set" lacks_header "$BASE/" "^set-cookie"
 check "pages revalidate" has_header "$BASE/" "^cache-control: no-cache"
-check "hashed files cache long" bash -c "
-  asset=\$(curl -s '$BASE/' | grep -oE '/_astro/[^\"]+\.css' | head -1)
-  [ -n \"\$asset\" ] && curl -s -o /dev/null -D - '$BASE'\"\$asset\" | grep -qiE '^cache-control: public, max-age=31536000, immutable'"
-check "text is compressed" bash -c "curl -s -o /dev/null -D - -H 'accept-encoding: gzip' '$BASE/' | grep -qiE '^content-encoding: gzip'"
+check "hashed files cache long" asset_cached
+check "text is compressed" compressed
 
 if [ "$MODE" = "live" ]; then
   check "served over HTTPS" bash -c "[[ '$BASE' == https://* ]]"
   check "canonical points at this address" body_has "$BASE/" "rel=\"canonical\" href=\"$BASE/\""
 fi
 
+if [ "$fail" -ne 0 ]; then
+  echo
+  echo "Response headers for $BASE/ :"
+  headers "$BASE/" || true
+fi
 exit "$fail"
