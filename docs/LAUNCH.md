@@ -25,31 +25,16 @@ visitors an error instead of delivering.
 The SES account is in its sandbox, which is fine: the form only ever sends to
 your own verified inbox. No production-access request is needed.
 
-### 1.2 Register and attach austenlynn.dev (about 20 minutes plus waiting)
+### 1.2 Register and attach austenlynn.dev
 
-1. In the AWS console, go to Route 53, "Registered domains", "Register
-   domains", and buy `austenlynn.dev` ($17 a year when checked on
-   2026-12-01). Registration needs your real contact details. Turn on
-   privacy protection so they are not published. Registration creates the
-   hosted zone automatically.
-2. Add to `infra/terraform.tfvars`:
-   ```hcl
-   domain_name  = "austenlynn.dev"
-   contact_from = "hello@austenlynn.dev"
-   ```
-3. Run `terraform apply` in `infra/`. This creates the certificate, its
-   validation records and the mail-signing (DKIM) records. The apply may end
-   with an error attaching the certificate, because it is not issued yet.
-4. Wait until the certificate shows as issued in Lightsail (Account,
-   Certificates), usually a few minutes, then run `terraform apply` again.
-5. Update the repository's `production` environment variable `SITE_URL` to
-   `https://austenlynn.dev`, then re-run the `ci` workflow on `main` so pages
-   are rebuilt with the new address in their canonical links and sitemap.
-6. Check `https://austenlynn.dev` and `https://www.austenlynn.dev`, then send
-   a test message from the contact page.
+Status on 2026-12-02: done. The domain was registered in Route 53 and
+`infra/domain.tf` was applied in two stages (certificate and mail-signing
+records first, then the attachment once the certificate was issued).
+`https://austenlynn.dev` and `https://www.austenlynn.dev` both serve the
+site, and the contact form sends from `hello@austenlynn.dev` with DKIM
+signing.
 
-`infra/domain.tf` passed validation but has never run against AWS, because
-the domain did not exist yet. Expect to adjust it. Two things to know:
+Two things to know:
 
 - `hello@austenlynn.dev` only _sends_. Nothing receives mail at the domain
   unless you set that up separately (for example with your mail provider's
@@ -57,6 +42,10 @@ the domain did not exist yet. Expect to adjust it. Two things to know:
   message, which is the client's own email, so the form works without it.
 - A `www` to apex redirect is not configured; both names serve the site, and
   the canonical link tells search engines which one is primary.
+
+To rebuild from nothing, apply with `-target` on the certificate, its
+validation records, the SES domain identity and the DKIM records first,
+wait for the certificate to be issued, then run a full apply.
 
 ### 1.3 Read the words
 
@@ -116,19 +105,19 @@ says each project has its own written agreement.
 - Clean up the GitHub profile clients will land on: add a bio, pin the four
   repositories shown here.
 - Submit `https://austenlynn.dev/sitemap-index.xml` to Google Search Console
-  and Bing Webmaster Tools once the domain is attached.
+  and Bing Webmaster Tools now that the domain is attached.
 
 ## 2. What is live now
 
-| Piece            | Where                                                                    |
-| ---------------- | ------------------------------------------------------------------------ |
-| Site             | `https://austenlynn-site.9thpjb70hvkj4.us-east-1.cs.amazonlightsail.com` |
-| Source           | `https://github.com/AustenLynn/austenlynn.dev` (public)                  |
-| Hosting          | Lightsail container service `austenlynn-site`, size nano, 1 node         |
-| Contact back end | Lambda function `austenlynn-site-contact` behind a function URL          |
-| Rate limiting    | DynamoDB table `austenlynn-site-contact-rate`                            |
-| Pipeline login   | IAM role `austenlynn-site-github-deploy` (GitHub OIDC, `main` only)      |
-| Terraform state  | S3 bucket `austenlynn-site-tfstate-<account id>`                         |
+| Piece            | Where                                                               |
+| ---------------- | ------------------------------------------------------------------- |
+| Site             | `https://austenlynn.dev` (also `www`)                               |
+| Source           | `https://github.com/AustenLynn/austenlynn.dev` (public)             |
+| Hosting          | Lightsail container service `austenlynn-site`, size nano, 1 node    |
+| Contact back end | Lambda function `austenlynn-site-contact` behind a function URL     |
+| Rate limiting    | DynamoDB table `austenlynn-site-contact-rate`                       |
+| Pipeline login   | IAM role `austenlynn-site-github-deploy` (GitHub OIDC, `main` only) |
+| Terraform state  | S3 bucket `austenlynn-site-tfstate-<account id>`                    |
 
 All of it is tagged `Project = austenlynn-site` and is separate from the
 EVAMED resources in the same account. The one shared thing is the account's
@@ -141,7 +130,7 @@ it.
 | --------------------------------- | ----------------------------------------------------------- |
 | Lightsail container service, nano | $7 a month                                                  |
 | Lambda, DynamoDB, SES, S3 state   | Cents a month at portfolio traffic                          |
-| Domain (once registered)          | $17 a year, plus $0.50 a month for the Route 53 hosted zone |
+| Domain                            | $17 a year, plus $0.50 a month for the Route 53 hosted zone |
 
 To stop all charges: `terraform destroy` in `infra/`, then empty and delete
 the state bucket.
@@ -183,7 +172,8 @@ the state bucket.
 - The Lightsail plugin (`lightsailctl`) is downloaded from AWS's own bucket
   at its `latest` version in the deploy job, without a checksum, because AWS
   does not publish one for it.
-- Search engines will index the Lightsail address until the domain is
-  attached. Canonical links move to the domain when `SITE_URL` changes.
+- The Lightsail default address still serves the site alongside the domain.
+  Canonical links point at `https://austenlynn.dev`, so search engines treat
+  that as the primary address.
 - Security headers come from Nginx, so they depend on the container. There
   is no CDN or web application firewall in front of the site.

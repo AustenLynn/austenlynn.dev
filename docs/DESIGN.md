@@ -41,7 +41,7 @@ browser, and starting a conversation is easy.
 | Contact    | A short form on the site                                              |
 | Framework  | Astro (Astryx was tried and dropped as a poor fit for a bespoke site) |
 | Hosting    | AWS Lightsail container service, Terraform, GitHub Actions            |
-| Domain     | austenlynn.dev via Route 53, to be registered by the owner            |
+| Domain     | austenlynn.dev via Route 53 (registered and attached 2026-12-02)      |
 
 ## Approaches considered
 
@@ -89,5 +89,4 @@ These were not specified. Each is easy to change.
 
 ## What is deliberately not done
 
-- The custom domain: `infra/domain.tf` is written but not applied.
 - Project photos, video and client testimonials: none exist yet.

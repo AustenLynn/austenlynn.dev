@@ -2,11 +2,10 @@
 # happens after the domain has been registered in Route 53 (registration
 # creates the hosted zone looked up below).
 #
-# NOT YET APPLIED: the domain was not registered when this was written, so
-# this file has passed `terraform validate` but has never run against AWS.
-# Attaching the domain takes two applies: the first creates the certificate
-# and its DNS validation records; once Lightsail shows the certificate as
-# issued (a few minutes), the second attaches it to the container service.
+# Applied 2026-12-02. Attaching a domain from scratch takes two applies: the
+# first (targeted at the certificate, its validation records and the SES
+# resources) creates the certificate; once Lightsail shows it as issued (a
+# few minutes), a full apply attaches it to the container service.
 
 # Route 53 hosted zone IDs for alias records that point at a Lightsail
 # container service, from the Lightsail user guide ("Route 53 alias record
