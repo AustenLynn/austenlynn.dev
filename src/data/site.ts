@@ -12,6 +12,7 @@ export const site = {
   contactEndpoint: import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '',
   // The person behind the working name, shown on the privacy and terms pages.
   legalName: 'Miguel Angel Alvarez Hernandez',
+  city: 'Mexico City',
   country: 'Mexico',
   lastLegalUpdate: '2026-12-10',
 } as const;
