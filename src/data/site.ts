@@ -5,6 +5,7 @@ export const site = {
   description:
     'Austen Lynn is a freelance developer who designs, builds and ships web apps, including the real-time systems, hardware links and machine learning behind them.',
   github: 'https://github.com/AustenLynn',
+  linkedin: 'https://www.linkedin.com/in/austenlynn/',
   repo: 'https://github.com/AustenLynn/austenlynn.dev',
   locale: 'en',
   // Set by the pipeline once the contact function exists. Empty means the

@@ -112,7 +112,6 @@ says each project has its own written agreement.
   no media slot yet; one would go above the diagram in
   `src/pages/work/[slug].astro`.
 - A testimonial from the EVAMED owner or your capstone mentor.
-- A LinkedIn link in the footer (`src/components/Footer.astro`).
 - Clean up the GitHub profile clients will land on: add a bio, pin the four
   repositories shown here.
 - Search engines. Google Search Console: done on 2026-12-10. The domain
