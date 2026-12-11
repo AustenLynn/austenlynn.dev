@@ -40,6 +40,9 @@ Two things to know:
   unless you set that up separately (for example with your mail provider's
   MX records). Replies from clients go to the reply-to address of each
   message, which is the client's own email, so the form works without it.
+- The only TXT record at the domain root is Google's site verification. Add
+  any other root TXT value (an SPF record, another verification) to that same
+  resource: Route 53 allows one TXT record set per name.
 - A `www` to apex redirect is not configured; both names serve the site, and
   the canonical link tells search engines which one is primary.
 
@@ -104,8 +107,13 @@ says each project has its own written agreement.
 - A LinkedIn link in the footer (`src/components/Footer.astro`).
 - Clean up the GitHub profile clients will land on: add a bio, pin the four
   repositories shown here.
-- Submit `https://austenlynn.dev/sitemap-index.xml` to Google Search Console
-  and Bing Webmaster Tools now that the domain is attached.
+- Search engines. Google Search Console: done on 2026-12-10. The domain
+  property is verified by a TXT record at the domain root
+  (`aws_route53_record.apex_txt` in `infra/domain.tf`; keep it, or Google
+  drops the verification). Still to do: submit
+  `https://austenlynn.dev/sitemap-index.xml` under Sitemaps if not done yet,
+  and add the site to Bing Webmaster Tools, which can import it from Search
+  Console.
 
 ## 2. What is live now
 

@@ -85,3 +85,20 @@ resource "aws_route53_record" "dkim" {
   ttl     = 1800
   records = ["${aws_sesv2_email_identity.domain[0].dkim_signing_attributes[0].tokens[count.index]}.dkim.amazonses.com"]
 }
+
+# Proves ownership of the domain to Google Search Console. The token is public
+# by design (anyone can read it from DNS). Add other TXT values at the domain
+# root to this same record: Route 53 allows only one TXT record set per name.
+resource "aws_route53_record" "apex_txt" {
+  count = local.has_domain ? 1 : 0
+
+  zone_id = data.aws_route53_zone.site[0].zone_id
+  name    = var.domain_name
+  type    = "TXT"
+  ttl     = 3600
+  records = [
+    "google-site-verification=2T7AE1Tjs-e7dOI0tWrJsj7qiJvntpKcrmNMWhwiyD8",
+  ]
+  # Created by hand in Route 53 on 2026-12-10, before the first apply
+  allow_overwrite = true
+}
