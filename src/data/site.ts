@@ -10,7 +10,10 @@ export const site = {
   // Set by the pipeline once the contact function exists. Empty means the
   // form explains that it is not connected yet instead of failing silently.
   contactEndpoint: import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '',
-  lastLegalUpdate: '2026-12-01',
+  // The person behind the working name, shown on the privacy and terms pages.
+  legalName: 'Miguel Angel Alvarez Hernandez',
+  country: 'Mexico',
+  lastLegalUpdate: '2026-12-10',
 } as const;
 
 export const nav = [

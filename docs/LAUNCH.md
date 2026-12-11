@@ -80,6 +80,14 @@ Also check the project pages. In particular:
 
 ### 1.4 Legal review
 
+Status on 2026-12-10: partly done. Both pages now name Miguel Angel Alvarez
+Hernandez, based in Mexico, as the person behind the working name
+(`legalName` and `country` in `src/data/site.ts`). The privacy notice cites
+the LFPDPPP and ARCO rights, and the terms are governed by Mexican law and
+courts. Still open: a postal address (the LFPDPPP asks for one), a tax
+registration (RFC) if you invoice under one, and the lawyer read-through
+below if you take EU or UK clients.
+
 The privacy notice and terms describe what the site really does, and they
 are written to be clear to a client anywhere. They are not legal advice, and
 two things are missing because only you know them:
