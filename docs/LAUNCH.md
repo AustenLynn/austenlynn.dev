@@ -117,10 +117,10 @@ says each project has its own written agreement.
 - Search engines. Google Search Console: done on 2026-12-10. The domain
   property is verified by a TXT record at the domain root
   (`aws_route53_record.apex_txt` in `infra/domain.tf`; keep it, or Google
-  drops the verification). Still to do: submit
-  `https://austenlynn.dev/sitemap-index.xml` under Sitemaps if not done yet,
-  and add the site to Bing Webmaster Tools, which can import it from Search
-  Console.
+  drops the verification). The sitemap
+  `https://austenlynn.dev/sitemap-index.xml` was submitted the same day.
+  Still to do: add the site to Bing Webmaster Tools, which can import it
+  from Search Console.
 
 ## 2. What is live now
 
