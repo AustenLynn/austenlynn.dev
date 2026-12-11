@@ -122,8 +122,7 @@ says each project has its own written agreement.
   (`aws_route53_record.apex_txt` in `infra/domain.tf`; keep it, or Google
   drops the verification). The sitemap
   `https://austenlynn.dev/sitemap-index.xml` was submitted the same day.
-  Still to do: add the site to Bing Webmaster Tools, which can import it
-  from Search Console.
+  Bing Webmaster Tools: imported from Search Console on 2026-12-11.
 
 ## 2. What is live now
 
