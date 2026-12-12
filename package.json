@@ -17,7 +17,8 @@
     "test:functions": "node --test \"functions/**/*.test.mjs\"",
     "test:unit": "node --test \"lib/**/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "og": "node scripts/build-og.mjs"
+    "og": "node scripts/build-og.mjs",
+    "perf": "lhci collect && lhci assert && node scripts/lh-summary.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
