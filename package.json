@@ -15,6 +15,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:functions": "node --test \"functions/**/*.test.mjs\"",
+    "test:unit": "node --test \"lib/**/*.test.mjs\"",
     "test:e2e": "playwright test",
     "og": "node scripts/build-og.mjs"
   },

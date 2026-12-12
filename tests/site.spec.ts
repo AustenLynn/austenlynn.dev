@@ -1,19 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-
-const pages = [
-  '/',
-  '/work/',
-  '/work/evamed/',
-  '/work/visualnmap/',
-  '/work/drone-ground-control/',
-  '/work/beyond-the-browser/',
-  '/about/',
-  '/contact/',
-  '/contact/thanks/',
-  '/privacy/',
-  '/terms/',
-];
+import { pages } from './pages';
 
 /** Scroll through the page so every reveal-on-scroll element has appeared. */
 async function scrollThrough(page: Page) {

@@ -52,7 +52,7 @@ compressed() {
   grep -qiE '^content-encoding: gzip' <<<"$found"
 }
 
-for path in / /work/ /work/evamed/ /about/ /contact/ /privacy/ /terms/ /robots.txt /sitemap-index.xml /.well-known/security.txt /og/default.png /fonts/geist.woff2; do
+for path in / /work/ /work/evamed/ /about/ /contact/ /privacy/ /terms/ /robots.txt /llms.txt /llms-full.txt /sitemap-index.xml /.well-known/security.txt /og/default.png /fonts/geist.woff2; do
   check "200 $path" is "$BASE$path" 200
 done
 check "404 for an unknown page" is "$BASE/no-such-page/" 404
@@ -71,6 +71,7 @@ check "no cookies set" lacks_header "$BASE/" "^set-cookie"
 check "pages revalidate" has_header "$BASE/" "^cache-control: no-cache"
 check "hashed files cache long" asset_cached
 check "text is compressed" compressed
+check "llms.txt is UTF-8 text" has_header "$BASE/llms.txt" "^content-type: text/plain; charset=utf-8"
 
 if [ "$MODE" = "live" ]; then
   check "served over HTTPS" bash -c "[[ '$BASE' == https://* ]]"

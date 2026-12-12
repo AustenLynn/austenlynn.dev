@@ -4,7 +4,7 @@ import CaseVisual from '../../components/CaseVisual.astro';
 import Flow from '../../components/Flow.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { projects, type Project } from '../../data/projects';
+import { projects, repositoryOf, type Project } from '../../data/projects';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -16,18 +16,21 @@ interface Props {
 const { project } = Astro.props;
 const next = projects[project.order % projects.length];
 const origin = Astro.site!.origin;
+const repository = repositoryOf(project);
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
+    // Code with a public repository is SoftwareSourceCode, the only type
+    // schema.org gives codeRepository; anything else is a CreativeWork.
+    '@type': repository ? 'SoftwareSourceCode' : 'CreativeWork',
     name: project.title,
     headline: project.oneLiner,
     description: project.summary,
     url: `${origin}/work/${project.slug}/`,
-    creator: { '@id': `${origin}/#person` },
+    author: { '@id': `${origin}/#person` },
     keywords: project.stack.join(', '),
-    ...(project.repo ? { codeRepository: project.repo } : {}),
+    ...(repository ? { codeRepository: repository } : {}),
   },
   {
     '@context': 'https://schema.org',

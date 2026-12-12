@@ -277,4 +277,8 @@ export const projects: Project[] = [
   },
 ];
 
+/** The project's source repository, if `repo` points at one (not a profile). */
+export const repositoryOf = (p: Project) =>
+  p.repo && /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(p.repo) ? p.repo : undefined;
+
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);

@@ -45,6 +45,9 @@ jobs:
       - name: Contact function tests
         run: npm run test:functions
 
+      - name: Unit tests (validators, agent)
+        run: npm run test:unit
+
       # The browser tests intercept this address, so nothing real is called.
       - name: Build
         run: npm run build

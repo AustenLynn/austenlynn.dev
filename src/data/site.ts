@@ -1,3 +1,13 @@
+/** The person behind the site, as structured data and llms.txt describe them. */
+export const person = {
+  name: 'Miguel Álvarez',
+  alternateName: 'Austen Lynn',
+  jobTitle: 'Software engineer',
+  alumniOf: 'Universidad Iberoamericana',
+  summary:
+    'Software engineer in Mexico City, known online as Austen Lynn. Computer and Telecommunications Engineering graduate of Universidad Iberoamericana (December 2026). Builds web apps end to end, from the screen to the real-time systems, hardware links and machine learning behind it. Open to full-time software engineering roles in Mexico City or remote.',
+} as const;
+
 export const site = {
   name: 'Austen Lynn',
   role: 'Freelance web app developer',
