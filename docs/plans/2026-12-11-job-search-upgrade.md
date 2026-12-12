@@ -227,3 +227,25 @@ TTFB and LCP before and after, from the 0.2 method and from real-user data.
   human approves every change.
 - **Scheduled workflows on GitHub pause after 60 days without commits**,
   which is why the external monitor is the uptime figure of record.
+
+## Implementation notes (2026-12-12)
+
+Where the build differs from the plan above, and why.
+
+- **Part D in plain JavaScript modules (`.mjs`), not TypeScript**, to match
+  `lib/` and `functions/` and run under `node --test` with no build step.
+- **Model:** `claude-opus-5-5`, the current default in Anthropic's docs, with
+  server-side fallback on refusals. `SITE_OPS_MODEL` overrides it. The
+  cheaper-model comparison (D5) needs an API key and is not done yet.
+- **Structured output** through a strict `submit_triage` tool, as planned.
+  The current models do not accept a forced tool choice, so the prompt asks
+  for the call, and a missing or invalid call is retried once.
+- **Control "image swapped for an equally sized one"** became "a small image
+  added with alt text and dimensions": the built pages have no images to
+  swap.
+- **Evaluation base:** the real build's own findings (owner placeholders, and
+  the EVAMED source link that answers 404 because the repository is private)
+  are fixed in memory for the base and reported separately.
+- **Part E** uses a Worker with static assets that runs first on every
+  request, instead of Pages with a `_headers` file, so the headers match
+  Nginx exactly and are tested (see `docs/cloudflare-apply.md`).
