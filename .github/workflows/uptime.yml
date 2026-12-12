@@ -1,0 +1,65 @@
+name: uptime
+
+# Checks the live home page every 10 minutes (GitHub may start scheduled runs
+# late). A failure opens one issue labelled "incident", which emails the
+# owner; later failures comment on it; the first good check closes it. Every
+# check is appended to uptime.jsonl on the uptime-log branch.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      path:
+        description: 'Path to check (for a detection drill, use /__drill__/)'
+        default: '/'
+
+permissions:
+  contents: write # only to append to the uptime-log branch
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+env:
+  SITE: https://austenlynn.dev
+  MARKER: real world
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            lib
+            scripts
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Check
+        env:
+          CHECK_PATH: ${{ inputs.path || '/' }}
+        run: node scripts/uptime.mjs check "$SITE$CHECK_PATH" "$MARKER" | tee line.json
+
+      - name: Open, update or close the incident
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/uptime.mjs incident line.json
+
+      - name: Append to the uptime log
+        run: |
+          git config user.name "uptime-check"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin uptime-log 2>/dev/null; then
+            git switch -c uptime-log FETCH_HEAD
+          else
+            git switch --orphan uptime-log
+          fi
+          cat line.json >> uptime.jsonl
+          git add uptime.jsonl
+          git commit -q -m "uptime check"
+          git push -q origin uptime-log
