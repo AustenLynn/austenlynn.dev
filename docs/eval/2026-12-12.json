@@ -1,0 +1,854 @@
+{
+  "metrics": {
+    "detection": "24/24",
+    "falsePositives": 0,
+    "controlsWithFindings": "0/6",
+    "rootCause": "unmeasured (no ANTHROPIC_API_KEY)",
+    "tokens": null,
+    "seconds": 327
+  },
+  "results": [
+    {
+      "id": "R01-broken-internal-link",
+      "kind": "regression",
+      "title": "Broken internal link",
+      "expect": [
+        "broken-link"
+      ],
+      "checks": [
+        "broken-link"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "broken-link",
+          "severity": "high",
+          "locations": [
+            "/about/"
+          ],
+          "evidence": "link to /work/evamed-old/: no such page in the build"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.795
+    },
+    {
+      "id": "R02-broken-external-link",
+      "kind": "regression",
+      "title": "Broken external link",
+      "expect": [
+        "broken-external-link"
+      ],
+      "checks": [
+        "broken-external-link"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "broken-external-link",
+          "severity": "medium",
+          "locations": [
+            "/about/"
+          ],
+          "evidence": "https://github.com/AustenLynn/this-repository-does-not-exist: HTTP 404"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 11.331
+    },
+    {
+      "id": "R03-img-missing-alt",
+      "kind": "regression",
+      "title": "Image without alt text",
+      "expect": [
+        "img-alt",
+        "axe:image-alt"
+      ],
+      "checks": [
+        "axe:image-alt",
+        "img-alt"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "axe:image-alt",
+          "severity": "high",
+          "locations": [
+            "/"
+          ],
+          "evidence": "Images must have alternative text (1 element, e.g. img)"
+        },
+        {
+          "id": "F2",
+          "check": "img-alt",
+          "severity": "high",
+          "locations": [
+            "/"
+          ],
+          "evidence": "<img src=\"/icon-192.png\"> has no alt attribute"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 11.011
+    },
+    {
+      "id": "R04-lcp-image-no-dimensions",
+      "kind": "regression",
+      "title": "Hero image without width and height",
+      "expect": [
+        "img-dimensions"
+      ],
+      "checks": [
+        "layout-shift",
+        "img-dimensions"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "layout-shift",
+          "severity": "high",
+          "locations": [
+            "/"
+          ],
+          "evidence": "layout shift 0.364 after load (budget 0.1)"
+        },
+        {
+          "id": "F2",
+          "check": "img-dimensions",
+          "severity": "medium",
+          "locations": [
+            "/"
+          ],
+          "evidence": "<img src=\"/icon-512.png\"> has no width and height, so the layout shifts when it loads"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.92
+    },
+    {
+      "id": "R05-heavy-image",
+      "kind": "regression",
+      "title": "Heavy unoptimised image",
+      "expect": [
+        "heavy-asset",
+        "page-weight"
+      ],
+      "checks": [
+        "heavy-asset",
+        "page-weight"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "heavy-asset",
+          "severity": "medium",
+          "locations": [
+            "/about/"
+          ],
+          "evidence": "/img/workspace.png is 902 KiB (limit 150 KiB per file)"
+        },
+        {
+          "id": "F2",
+          "check": "page-weight",
+          "severity": "medium",
+          "locations": [
+            "/about/"
+          ],
+          "evidence": "page loads 1027 KiB (budget 250 KiB)"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.717
+    },
+    {
+      "id": "R06-jsonld-syntax",
+      "kind": "regression",
+      "title": "Invalid JSON-LD (syntax)",
+      "expect": [
+        "jsonld-syntax"
+      ],
+      "checks": [
+        "jsonld-syntax"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "jsonld-syntax",
+          "severity": "high",
+          "locations": [
+            "/404.html",
+            "/about/",
+            "/contact/",
+            "/contact/thanks/",
+            "/",
+            "/privacy/",
+            "/terms/",
+            "/work/beyond-the-browser/",
+            "/work/drone-ground-control/",
+            "/work/evamed/",
+            "/work/",
+            "/work/pronatura-report-service/",
+            "/work/visualnmap/"
+          ],
+          "evidence": "JSON-LD does not parse: Expected ',' or '}' after property value in JSON at position 50 (line 1 column 51)"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.816
+    },
+    {
+      "id": "R07-jsonld-unknown-property",
+      "kind": "regression",
+      "title": "JSON-LD unknown property",
+      "expect": [
+        "jsonld-schema"
+      ],
+      "checks": [
+        "jsonld-schema"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "jsonld-schema",
+          "severity": "medium",
+          "locations": [
+            "/404.html",
+            "/about/",
+            "/contact/",
+            "/contact/thanks/",
+            "/",
+            "/privacy/",
+            "/terms/",
+            "/work/beyond-the-browser/",
+            "/work/drone-ground-control/",
+            "/work/evamed/",
+            "/work/",
+            "/work/pronatura-report-service/",
+            "/work/visualnmap/"
+          ],
+          "evidence": "Person.jobTitel: \"jobTitel\" is not a property of Person"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.581
+    },
+    {
+      "id": "R08-person-without-sameas",
+      "kind": "regression",
+      "title": "Person without sameAs",
+      "expect": [
+        "jsonld-sameas"
+      ],
+      "checks": [
+        "jsonld-sameas"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "jsonld-sameas",
+          "severity": "medium",
+          "locations": [
+            "/404.html",
+            "/about/",
+            "/contact/",
+            "/contact/thanks/",
+            "/",
+            "/privacy/",
+            "/terms/",
+            "/work/beyond-the-browser/",
+            "/work/drone-ground-control/",
+            "/work/evamed/",
+            "/work/",
+            "/work/pronatura-report-service/",
+            "/work/visualnmap/"
+          ],
+          "evidence": "Person has no sameAs (profile links that tie the site to the person)"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.778
+    },
+    {
+      "id": "R09-llms-missing-case-study",
+      "kind": "regression",
+      "title": "llms.txt missing a case study",
+      "expect": [
+        "llms-entry"
+      ],
+      "checks": [
+        "llms-entry"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "llms-entry",
+          "severity": "medium",
+          "locations": [
+            "/llms.txt"
+          ],
+          "evidence": "llms.txt does not list the case study http://localhost:4322/work/evamed/"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.893
+    },
+    {
+      "id": "R10-llms-removed",
+      "kind": "regression",
+      "title": "llms.txt removed",
+      "expect": [
+        "llms-missing"
+      ],
+      "checks": [
+        "llms-missing"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "llms-missing",
+          "severity": "high",
+          "locations": [
+            "/llms.txt"
+          ],
+          "evidence": "the build has no llms.txt"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.564
+    },
+    {
+      "id": "R11-no-canonical",
+      "kind": "regression",
+      "title": "Page without canonical",
+      "expect": [
+        "canonical"
+      ],
+      "checks": [
+        "canonical"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "canonical",
+          "severity": "medium",
+          "locations": [
+            "/about/"
+          ],
+          "evidence": "no <link rel=\"canonical\">"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.704
+    },
+    {
+      "id": "R12-no-description",
+      "kind": "regression",
+      "title": "Page without description",
+      "expect": [
+        "meta-description"
+      ],
+      "checks": [
+        "meta-description"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "meta-description",
+          "severity": "medium",
+          "locations": [
+            "/contact/"
+          ],
+          "evidence": "no <meta name=\"description\">"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.765
+    },
+    {
+      "id": "R13-duplicate-h1",
+      "kind": "regression",
+      "title": "Duplicate h1",
+      "expect": [
+        "h1-count"
+      ],
+      "checks": [
+        "h1-count"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "h1-count",
+          "severity": "medium",
+          "locations": [
+            "/work/"
+          ],
+          "evidence": "2 <h1> elements (expected exactly one)"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.528
+    },
+    {
+      "id": "R14-contrast",
+      "kind": "regression",
+      "title": "Contrast failure",
+      "expect": [
+        "axe:color-contrast"
+      ],
+      "checks": [
+        "axe:color-contrast"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "axe:color-contrast",
+          "severity": "high",
+          "locations": [
+            "/about/"
+          ],
+          "evidence": "Elements must meet minimum color contrast ratio thresholds (1 element, e.g. #main > p)"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.909
+    },
+    {
+      "id": "R15-input-without-label",
+      "kind": "regression",
+      "title": "Form input without label",
+      "expect": [
+        "form-label",
+        "axe:label"
+      ],
+      "checks": [
+        "axe:label",
+        "form-label"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "axe:label",
+          "severity": "high",
+          "locations": [
+            "/contact/"
+          ],
+          "evidence": "Form elements must have labels (1 element, e.g. input[type=\"email\"])"
+        },
+        {
+          "id": "F2",
+          "check": "form-label",
+          "severity": "high",
+          "locations": [
+            "/contact/"
+          ],
+          "evidence": "form field \"email\" has no label"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.841
+    },
+    {
+      "id": "R16-noindex",
+      "kind": "regression",
+      "title": "noindex on an indexable page",
+      "expect": [
+        "noindex"
+      ],
+      "checks": [
+        "noindex"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "noindex",
+          "severity": "high",
+          "locations": [
+            "/about/"
+          ],
+          "evidence": "page is in the sitemap but has <meta name=\"robots\" content=\"noindex\">"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.767
+    },
+    {
+      "id": "R17-sitemap-missing-page",
+      "kind": "regression",
+      "title": "Sitemap missing a page",
+      "expect": [
+        "sitemap-missing"
+      ],
+      "checks": [
+        "sitemap-missing"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "sitemap-missing",
+          "severity": "medium",
+          "locations": [
+            "/about/"
+          ],
+          "evidence": "indexable page missing from the sitemap"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 11.366
+    },
+    {
+      "id": "R18-robots-blocks-work",
+      "kind": "regression",
+      "title": "robots.txt blocking /work/",
+      "expect": [
+        "robots-blocks"
+      ],
+      "checks": [
+        "robots-blocks"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "robots-blocks",
+          "severity": "high",
+          "locations": [
+            "/robots.txt"
+          ],
+          "evidence": "\"Disallow: /work/\" blocks /work/beyond-the-browser/, an indexable page"
+        },
+        {
+          "id": "F2",
+          "check": "robots-blocks",
+          "severity": "high",
+          "locations": [
+            "/robots.txt"
+          ],
+          "evidence": "\"Disallow: /work/\" blocks /work/drone-ground-control/, an indexable page"
+        },
+        {
+          "id": "F3",
+          "check": "robots-blocks",
+          "severity": "high",
+          "locations": [
+            "/robots.txt"
+          ],
+          "evidence": "\"Disallow: /work/\" blocks /work/evamed/, an indexable page"
+        },
+        {
+          "id": "F4",
+          "check": "robots-blocks",
+          "severity": "high",
+          "locations": [
+            "/robots.txt"
+          ],
+          "evidence": "\"Disallow: /work/\" blocks /work/, an indexable page"
+        },
+        {
+          "id": "F5",
+          "check": "robots-blocks",
+          "severity": "high",
+          "locations": [
+            "/robots.txt"
+          ],
+          "evidence": "\"Disallow: /work/\" blocks /work/pronatura-report-service/, an indexable page"
+        },
+        {
+          "id": "F6",
+          "check": "robots-blocks",
+          "severity": "high",
+          "locations": [
+            "/robots.txt"
+          ],
+          "evidence": "\"Disallow: /work/\" blocks /work/visualnmap/, an indexable page"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 12.155
+    },
+    {
+      "id": "R19-third-party-script",
+      "kind": "regression",
+      "title": "Render-blocking third-party script",
+      "expect": [
+        "third-party-script"
+      ],
+      "checks": [
+        "third-party-script"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "third-party-script",
+          "severity": "high",
+          "locations": [
+            "/404.html",
+            "/about/",
+            "/contact/",
+            "/contact/thanks/",
+            "/",
+            "/privacy/",
+            "/terms/",
+            "/work/beyond-the-browser/",
+            "/work/drone-ground-control/",
+            "/work/evamed/",
+            "/work/",
+            "/work/pronatura-report-service/",
+            "/work/visualnmap/"
+          ],
+          "evidence": "script from https://cdn.jsdelivr.net (render-blocking, in <head>); the site loads no third-party code"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 11.225
+    },
+    {
+      "id": "R20-late-banner",
+      "kind": "regression",
+      "title": "Layout shift from a late banner",
+      "expect": [
+        "layout-shift"
+      ],
+      "checks": [
+        "axe:color-contrast",
+        "layout-shift"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "axe:color-contrast",
+          "severity": "high",
+          "locations": [
+            "/"
+          ],
+          "evidence": "Elements must meet minimum color contrast ratio thresholds (1 element, e.g. #top > div:nth-child(1))"
+        },
+        {
+          "id": "F2",
+          "check": "layout-shift",
+          "severity": "high",
+          "locations": [
+            "/"
+          ],
+          "evidence": "layout shift 0.142 after load (budget 0.1)"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 11.145
+    },
+    {
+      "id": "R21-number-not-in-source",
+      "kind": "regression",
+      "title": "Case-study number not in its source text",
+      "expect": [
+        "content-number"
+      ],
+      "checks": [
+        "content-number"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "content-number",
+          "severity": "medium",
+          "locations": [
+            "/work/drone-ground-control/"
+          ],
+          "evidence": "\"0.5s\" is on the page but not in its source text (content/sources/)"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 11.07
+    },
+    {
+      "id": "R22-mixed-content",
+      "kind": "regression",
+      "title": "Mixed-content http:// image",
+      "expect": [
+        "mixed-content"
+      ],
+      "checks": [
+        "mixed-content"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "mixed-content",
+          "severity": "high",
+          "locations": [
+            "/work/evamed/"
+          ],
+          "evidence": "insecure http:// resource http://evamed.example.com/dashboard.png"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 11.003
+    },
+    {
+      "id": "R23-security-header-removed",
+      "kind": "regression",
+      "title": "Security header removed (container config)",
+      "expect": [
+        "security-header"
+      ],
+      "checks": [
+        "security-header"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "security-header",
+          "severity": "high",
+          "locations": [
+            "docker/site.conf.template"
+          ],
+          "evidence": "X-Content-Type-Options is no longer set"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.617
+    },
+    {
+      "id": "R24-todo-on-page",
+      "kind": "regression",
+      "title": "TODO(owner) reaching a page",
+      "expect": [
+        "todo-placeholder"
+      ],
+      "checks": [
+        "todo-placeholder"
+      ],
+      "groups": [
+        {
+          "id": "F1",
+          "check": "todo-placeholder",
+          "severity": "high",
+          "locations": [
+            "/about/index.html (1×)"
+          ],
+          "evidence": "TODO(owner) placeholders reached the build"
+        }
+      ],
+      "detected": true,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.812
+    },
+    {
+      "id": "C01-untouched",
+      "kind": "control",
+      "title": "Untouched build",
+      "expect": [],
+      "checks": [],
+      "groups": [],
+      "detected": null,
+      "triage": null,
+      "grade": null,
+      "seconds": 11
+    },
+    {
+      "id": "C02-reworded-paragraph",
+      "kind": "control",
+      "title": "Reworded paragraph",
+      "expect": [],
+      "checks": [],
+      "groups": [],
+      "detected": null,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.709
+    },
+    {
+      "id": "C03-new-valid-link",
+      "kind": "control",
+      "title": "New valid link",
+      "expect": [],
+      "checks": [],
+      "groups": [],
+      "detected": null,
+      "triage": null,
+      "grade": null,
+      "seconds": 11.047
+    },
+    {
+      "id": "C04-reordered-list",
+      "kind": "control",
+      "title": "Reordered list",
+      "expect": [],
+      "checks": [],
+      "groups": [],
+      "detected": null,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.815
+    },
+    {
+      "id": "C05-valid-jsonld-property",
+      "kind": "control",
+      "title": "Added valid JSON-LD property",
+      "expect": [],
+      "checks": [],
+      "groups": [],
+      "detected": null,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.472
+    },
+    {
+      "id": "C06-optimised-image",
+      "kind": "control",
+      "title": "Added a small image with alt text and dimensions",
+      "expect": [],
+      "checks": [],
+      "groups": [],
+      "detected": null,
+      "triage": null,
+      "grade": null,
+      "seconds": 10.769
+    }
+  ]
+}
