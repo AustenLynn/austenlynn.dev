@@ -54,20 +54,20 @@ p{margin-top:26px;font-size:30px;line-height:1.35;color:#b9c6dd;max-width:940px}
 </style></head><body>
 <div class="top">
   <svg viewBox="0 0 32 32" width="44" height="44"><path d="M8 24 16 8l8 16" fill="none" stroke="#4f8cff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="8" r="3.2" fill="#eef2fa"/><circle cx="8" cy="24" r="2.4" fill="#9cc0ff"/><circle cx="24" cy="24" r="2.4" fill="#9cc0ff"/></svg>
-  Austen Lynn
+  Miguel Álvarez <span style="font-family:'Geist Mono',monospace;font-size:20px;color:#9aa6bd">· Austen Lynn online</span>
 </div>
 <div>
   <div class="eyebrow"><i></i>${escape(eyebrow)}</div>
   <h1>${escape(title)}${serif ? ` <em>${escape(serif)}</em>` : ''}</h1>
   <p>${escape(text)}</p>
 </div>
-<div><div class="rule"></div><div class="foot"><span>austenlynn.dev</span><span>Start a project</span></div></div>
+<div><div class="rule"></div><div class="foot"><span>austenlynn.dev</span><span>Open to full-time roles</span></div></div>
 </body></html>`;
 
 const cards = [
   {
     name: 'default',
-    eyebrow: 'Freelance web app developer',
+    eyebrow: 'Software engineer',
     title: 'Web apps that work with the',
     serif: 'real world.',
     text: 'Design, build and ship: the app, and the real-time systems, hardware and machine learning behind it.',

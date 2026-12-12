@@ -14,8 +14,7 @@ const good = {
   name: 'Ada Lovelace',
   email: 'ada@example.com',
   message: 'We need a dashboard for our workshop machines.',
-  budget: '',
-  timeline: 'Spring',
+  company: '',
   company_website: '',
   elapsedMs: 9000,
 };
@@ -79,7 +78,7 @@ test('validate rejects bad input with a readable message', () => {
   assert.match(validate({ ...good, name: '' }).error, /name/);
   assert.match(validate({ ...good, email: 'not-an-email' }).error, /email/);
   assert.match(validate({ ...good, email: 'a@b.c, d@e.fg' }).error, /email/);
-  assert.match(validate({ ...good, message: 'too short' }).error, /more/);
+  assert.match(validate({ ...good, message: 'too short' }).error, /a little more/);
   assert.match(validate({ ...good, message: 'x'.repeat(4001) }).error, /too long/);
 });
 
@@ -109,11 +108,27 @@ test('parseBody reads JSON and form posts and rejects the rest', () => {
   assert.equal(parseBody(b64).data.name, 'Ada Lovelace');
 });
 
-test('formatEmail leaves out empty optional fields', () => {
+test('formatEmail leaves out an empty company', () => {
   const { subject, text } = formatEmail({ ...good });
-  assert.equal(subject, 'New project enquiry from Ada Lovelace');
-  assert.ok(text.includes('Timeline: Spring'));
-  assert.ok(!text.includes('Budget:'));
+  assert.equal(subject, 'New message from Ada Lovelace');
+  assert.ok(!text.includes('Company:'));
+});
+
+test('formatEmail names the company when given, in the subject too', () => {
+  const { subject, text } = formatEmail({ ...good, company: 'Clara' });
+  assert.equal(subject, 'New message from Ada Lovelace (Clara)');
+  assert.ok(text.includes('Company:  Clara'));
+});
+
+test('validate keeps the company on one line and limits its length', () => {
+  assert.equal(validate({ ...good, company: ' Clara\nInc ' }).value.company, 'Clara Inc');
+  assert.match(validate({ ...good, company: 'x'.repeat(101) }).error, /company/i);
+});
+
+test('old budget and timeline fields are ignored, not emailed', () => {
+  const result = validate({ ...good, budget: '5k', timeline: 'May' });
+  assert.equal(result.ok, true);
+  assert.deepEqual(Object.keys(result.value).sort(), ['company', 'email', 'message', 'name']);
 });
 
 test('handler sends a valid message and replies ok', async () => {

@@ -27,7 +27,7 @@ for (const path of pages) {
       const response = await page.goto(path, { waitUntil: 'networkidle' });
       expect(response?.status()).toBe(200);
 
-      await expect(page).toHaveTitle(/Austen Lynn/);
+      await expect(page).toHaveTitle(/Miguel Álvarez/);
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{40,}/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -107,7 +107,7 @@ test('every internal link leads somewhere', async ({ page, request }) => {
 
 test('in-page anchors exist', async ({ page }) => {
   await page.goto('/');
-  for (const id of ['work', 'process', 'services', 'questions', 'main', 'top']) {
+  for (const id of ['work', 'process', 'skills', 'questions', 'main', 'top']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
   await page.goto('/about/');
@@ -168,9 +168,10 @@ test.describe('contact form', () => {
   const fill = async (page: Page) => {
     await page.getByLabel('Your name').fill('Ada Lovelace');
     await page.getByLabel('Email').fill('ada@example.com');
+    await page.getByLabel('Company (optional)').fill('Analytical Engines Ltd');
     await page
-      .getByLabel('What do you need built?')
-      .fill('A dashboard for the machines in our workshop.');
+      .getByLabel('What’s the role?')
+      .fill('A software engineer for our web platform team, remote.');
   };
 
   test('asks for the required fields before sending', async ({ page }) => {
@@ -206,6 +207,7 @@ test.describe('contact form', () => {
     expect(body).toMatchObject({
       name: 'Ada Lovelace',
       email: 'ada@example.com',
+      company: 'Analytical Engines Ltd',
       company_website: '',
     });
     await expect(page.getByLabel('Your name')).toHaveValue('');

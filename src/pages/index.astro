@@ -9,16 +9,17 @@ import CtaBand from '../components/CtaBand.astro';
 import { projects } from '../data/projects';
 import { site } from '../data/site';
 import { faqs } from '../data/faq';
+import { cvPath, hasCv } from '../data/cv';
 
-const services = [
+const skills = [
   {
-    title: 'Web apps and dashboards',
+    title: 'Web apps end to end',
     body: 'Customer-facing products and internal tools, from the first screen to the database behind it.',
     proof: { label: 'EVAMED', href: '/work/evamed/' },
   },
   {
-    title: 'Rescuing existing software',
-    body: 'Slow, fragile or abandoned codebases brought up to date, tested and made safe to change again.',
+    title: 'Taking over and modernising an existing codebase',
+    body: 'Slow, fragile or abandoned code brought up to date, tested and made safe to change again.',
     proof: { label: 'EVAMED', href: '/work/evamed/' },
   },
   {
@@ -38,7 +39,7 @@ const services = [
   },
   {
     title: 'Deployment you can trust',
-    body: 'Hosting described as code, automated tests and one-step releases, set up in your own accounts.',
+    body: 'Hosting described as code, automated tests, one-step releases, and monitoring with numbers behind it.',
     proof: { label: 'How this site ships', href: '/about/#this-site' },
   },
 ];
@@ -65,7 +66,7 @@ const faqLd = {
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow" data-reveal>
-        Freelance web app developer
+        Software engineer · Open to full-time roles in Mexico City or remote
       </p>
       <h1 class="display rise" aria-label="Web apps that work with the real world.">
         {headline.map((word, i) => (
@@ -78,17 +79,33 @@ const faqLd = {
       </h1>
       <div class="hero-row" data-reveal style="--i:2">
         <p class="lede">
-          I’m Austen Lynn. I design, build and ship web apps, and when a project needs them, the
-          real-time systems, hardware links and machine learning behind the screen.
+          I’m Miguel Álvarez, Austen Lynn online. I graduated in Computer and Telecommunications
+          Engineering from Universidad Iberoamericana in December 2026, and I build web apps end to
+          end, from the screen to the real-time systems, hardware links and machine learning behind
+          it. I’m looking for a full-time software engineering role in Mexico City or remote.
         </p>
         <div class="actions">
-          <a class="btn" href="/contact/">
-            Start a project
-            <Icon name="arrow-right" />
-          </a>
-          <a class="btn btn--ghost" href="#work">
-            See the work
-          </a>
+          {hasCv ? (
+            <>
+              <a class="btn" href={cvPath} download>
+                Download CV
+                <Icon name="arrow-right" />
+              </a>
+              <a class="btn btn--ghost" href="/contact/">
+                Get in touch
+              </a>
+            </>
+          ) : (
+            <>
+              <a class="btn" href="/contact/">
+                Get in touch
+                <Icon name="arrow-right" />
+              </a>
+              <a class="btn btn--ghost" href="#work">
+                See the work
+              </a>
+            </>
+          )}
         </div>
       </div>
       <HeroVisual />
@@ -105,7 +122,7 @@ const faqLd = {
         <div class="stack">
           <p class="eyebrow">Selected work</p>
           <h2 class="h2" id="work-title">
-            Four projects, shown as <span class="serif">systems.</span>
+            Selected projects, shown as <span class="serif">systems.</span>
           </h2>
         </div>
         <p class="muted aside">
@@ -121,22 +138,22 @@ const faqLd = {
     </div>
   </section>
 
-  <section class="section" id="services" aria-labelledby="services-title">
+  <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <div class="head" data-reveal>
         <div class="stack">
-          <p class="eyebrow">What I can build for you</p>
-          <h2 class="h2" id="services-title">
-            One person, the <span class="serif">whole</span> stack.
+          <p class="eyebrow">What I bring to a team</p>
+          <h2 class="h2" id="skills-title">
+            Comfortable across the <span class="serif">whole</span> stack.
           </h2>
         </div>
         <p class="muted aside">
-          You talk to the person who writes the code, sets up the hosting and answers when something
-          breaks.
+          From the interface to the hosting, and the hardware or models behind it when a project
+          needs them. Each one links to the work that shows it.
         </p>
       </div>
       <ul class="services" role="list">
-        {services.map((s, i) => (
+        {skills.map((s, i) => (
           <li data-reveal style={`--i:${i % 3}`}>
             <span class="num mono">0{i + 1}</span>
             <h3>{s.title}</h3>

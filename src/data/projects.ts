@@ -35,11 +35,20 @@ export type Project = {
   flowCaption: string;
   sections: Section[];
   repo?: string;
+  /** shown instead of a repository link, for example when the code is private */
+  repoNote?: string;
+  /**
+   * Where the numbers on the page come from. Each source is a text file in
+   * content/sources/; the site-ops agent checks every fact against it.
+   */
+  sources?: string[];
   accent: 'blue' | 'mint' | 'amber' | 'violet';
 };
 
 export const projects: Project[] = [
   {
+    // TODO(owner): update from evamed-monorepo docs/case-study*.md and add it
+    // to content/sources/ so the agent can check the numbers.
     slug: 'evamed',
     order: 1,
     title: 'EVAMED',
@@ -111,59 +120,38 @@ export const projects: Project[] = [
     accent: 'mint',
   },
   {
-    slug: 'visualnmap',
+    // TODO(owner): replace every placeholder with text and measured results
+    // from the report service's docs/case-study*.md. No radar data (positions,
+    // tracks, offline windows) may appear here; a test enforces it.
+    slug: 'pronatura-report-service',
     order: 2,
-    title: 'VisualNmap',
-    kicker: 'Tool made usable',
-    oneLiner:
-      'A local web dashboard that turns Nmap, a powerful command-line network scanner, into something a beginner can use safely.',
-    summary:
-      'Nmap is the standard tool for finding out what is on a network, and it is controlled by dozens of cryptic flags. VisualNmap replaces the flags with a guided wizard, explains every choice in plain language and shows results people can read.',
-    role: 'Solo: design, front end, back end, packaging',
-    year: '2026',
-    stack: ['React 18', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'SQLite', 'Docker'],
+    title: 'Pronatura report service',
+    kicker: 'Reporting service',
+    oneLiner: 'TODO(owner): one line on what the report service does and for whom.',
+    summary: 'TODO(owner): two or three sentences: the problem, what you built, the result.',
+    role: 'TODO(owner): your role',
+    year: 'TODO(owner)',
+    stack: ['TODO(owner)'],
     facts: [
-      { value: '4', label: 'steps in the guided wizard, from question to running scan' },
-      { value: '2', label: 'modes: guided for learners, a one-screen builder for experts' },
-      { value: '0', label: 'free-text arguments accepted; every option is on an allowlist' },
+      { value: 'TODO(owner)', label: 'TODO(owner): a measured result and how it was measured' },
     ],
     flow: [
-      { label: 'You', note: 'click, never type flags', kind: 'person' },
-      { label: 'React dashboard', note: 'wizard, live command' },
-      { label: 'FastAPI server', note: 'localhost only' },
-      { label: 'Nmap', note: 'started without a shell' },
-      { label: 'Readable results', note: 'history, compare, export' },
+      { label: 'TODO(owner)', note: 'where the data comes from' },
+      { label: 'Report service', note: 'TODO(owner)' },
+      { label: 'TODO(owner)', note: 'who reads the report', kind: 'person' },
     ],
-    flowCaption:
-      'Choices in the wizard become a validated list of arguments. Nmap runs directly, never through a shell, and its output comes back as plain-language results.',
+    flowCaption: 'TODO(owner): one sentence on how data moves through the service.',
     sections: [
+      { heading: 'The problem', body: ['TODO(owner)'] },
+      { heading: 'What I built', body: ['TODO(owner)'] },
       {
-        heading: 'The problem',
-        body: [
-          'People learning networking are told to "just use Nmap" and then face a wall of flags with no idea which are slow, which are noisy and which need administrator rights. Mistakes are easy and, on the wrong network, can be illegal.',
-        ],
-      },
-      {
-        heading: 'What I built',
-        body: [
-          'A dashboard that runs on your own machine. A four-step wizard asks what you want to find out, what to scan and how fast, then shows the exact command it built with every part explained on hover.',
-        ],
-        points: [
-          'Live progress while a scan runs, with a cancel button.',
-          'Results as hosts, open ports and services, with a "what is this?" note for common ports.',
-          'History: reopen past scans, run them again, compare two scans, export to XML or JSON.',
-          'One script to install and start it, or a Docker setup that keeps everything in a container.',
-        ],
-      },
-      {
-        heading: 'Built to be safe',
-        body: [
-          'The app runs a powerful tool with elevated rights, so it is locked down on purpose. It only listens on your own computer, only allowlisted options can reach Nmap, targets are validated, and requests from other websites or other host names are rejected.',
-        ],
+        heading: 'Results',
+        body: ['TODO(owner): measured results, each with how it was measured'],
       },
     ],
-    repo: 'https://github.com/AustenLynn/VisualNmap',
-    accent: 'blue',
+    repoNote: 'Private repository',
+    sources: [],
+    accent: 'mint',
   },
   {
     slug: 'drone-ground-control',
@@ -228,8 +216,63 @@ export const projects: Project[] = [
     accent: 'amber',
   },
   {
-    slug: 'beyond-the-browser',
+    slug: 'visualnmap',
     order: 4,
+    title: 'VisualNmap',
+    kicker: 'Tool made usable',
+    oneLiner:
+      'A local web dashboard that turns Nmap, a powerful command-line network scanner, into something a beginner can use safely.',
+    summary:
+      'Nmap is the standard tool for finding out what is on a network, and it is controlled by dozens of cryptic flags. VisualNmap replaces the flags with a guided wizard, explains every choice in plain language and shows results people can read.',
+    role: 'Solo: design, front end, back end, packaging',
+    year: '2026',
+    stack: ['React 18', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'SQLite', 'Docker'],
+    facts: [
+      { value: '4', label: 'steps in the guided wizard, from question to running scan' },
+      { value: '2', label: 'modes: guided for learners, a one-screen builder for experts' },
+      { value: '0', label: 'free-text arguments accepted; every option is on an allowlist' },
+    ],
+    flow: [
+      { label: 'You', note: 'click, never type flags', kind: 'person' },
+      { label: 'React dashboard', note: 'wizard, live command' },
+      { label: 'FastAPI server', note: 'localhost only' },
+      { label: 'Nmap', note: 'started without a shell' },
+      { label: 'Readable results', note: 'history, compare, export' },
+    ],
+    flowCaption:
+      'Choices in the wizard become a validated list of arguments. Nmap runs directly, never through a shell, and its output comes back as plain-language results.',
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          'People learning networking are told to "just use Nmap" and then face a wall of flags with no idea which are slow, which are noisy and which need administrator rights. Mistakes are easy and, on the wrong network, can be illegal.',
+        ],
+      },
+      {
+        heading: 'What I built',
+        body: [
+          'A dashboard that runs on your own machine. A four-step wizard asks what you want to find out, what to scan and how fast, then shows the exact command it built with every part explained on hover.',
+        ],
+        points: [
+          'Live progress while a scan runs, with a cancel button.',
+          'Results as hosts, open ports and services, with a "what is this?" note for common ports.',
+          'History: reopen past scans, run them again, compare two scans, export to XML or JSON.',
+          'One script to install and start it, or a Docker setup that keeps everything in a container.',
+        ],
+      },
+      {
+        heading: 'Built to be safe',
+        body: [
+          'The app runs a powerful tool with elevated rights, so it is locked down on purpose. It only listens on your own computer, only allowlisted options can reach Nmap, targets are validated, and requests from other websites or other host names are rejected.',
+        ],
+      },
+    ],
+    repo: 'https://github.com/AustenLynn/VisualNmap',
+    accent: 'blue',
+  },
+  {
+    slug: 'beyond-the-browser',
+    order: 5,
     title: 'Beyond the browser',
     kicker: 'Range',
     oneLiner:

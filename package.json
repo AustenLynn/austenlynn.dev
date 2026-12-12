@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/check-todos.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",

@@ -3,6 +3,32 @@
 Written 2026-12-01. Records what was decided, why, and what was left to the
 builder's judgment.
 
+## Change of audience, 2026-12-12
+
+The owner is now looking for a full-time job, so the site speaks to hiring
+teams instead of freelance clients (plan: `docs/plans/2026-12-11-job-search-upgrade.md`).
+What changed, and what replaces the decisions below:
+
+| Decision    | Now                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------- |
+| Audience    | Hiring teams and recruiters, for full-time roles in Mexico City or remote               |
+| Name        | Miguel Álvarez, shown with "Austen Lynn online"; the domain and handles stay            |
+| Main action | "Get in touch", and "Download CV" once `public/cv/miguel-alvarez-cv.pdf` exists         |
+| Work order  | EVAMED, Pronatura report service, drone ground control, VisualNmap, then the range page |
+| Contact     | Same short form: name, email, company (optional), the role                              |
+| Measurement | Lighthouse budgets in CI, real-user Core Web Vitals without identifiers, uptime checks  |
+
+Two rules were added. Content only the owner can supply is written as
+`TODO(owner)`; review builds show it, and a production build fails while any
+remains (`scripts/check-todos.mjs`). Every number on a case-study page should
+come from a source file in `content/sources/`, which the site-ops agent
+checks.
+
+The "no analytics" call below is narrowed: the site measures page speed from
+real visits (`src/scripts/vitals.ts`), with no cookies, no identifiers and
+nothing stored in the browser, and skips browsers that send Global Privacy
+Control. The privacy notice says so.
+
 ## Intent
 
 A portfolio that wins freelance web app work for Austen Lynn. A visitor is a
@@ -20,7 +46,6 @@ browser, and starting a conversation is easy.
 ## Non-goals
 
 - A blog, a CMS, analytics, or anything that needs cookies.
-- A recruiter-facing résumé site (the first plan; dropped by the owner).
 
 ## Anti-goals
 

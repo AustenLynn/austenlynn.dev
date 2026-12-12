@@ -9,11 +9,13 @@ export const person = {
 } as const;
 
 export const site = {
-  name: 'Austen Lynn',
-  role: 'Freelance web app developer',
+  name: 'Miguel Álvarez',
+  /** the handle the domain and profiles use */
+  alias: 'Austen Lynn',
+  role: 'Software engineer',
   tagline: 'Web apps that work with the real world.',
   description:
-    'Austen Lynn is a freelance developer who designs, builds and ships web apps, including the real-time systems, hardware links and machine learning behind them.',
+    'Miguel Álvarez (Austen Lynn online) is a software engineer in Mexico City who builds web apps end to end, including the real-time systems, hardware links and machine learning behind them. Open to full-time roles.',
   github: 'https://github.com/AustenLynn',
   linkedin: 'https://www.linkedin.com/in/austenlynn/',
   repo: 'https://github.com/AustenLynn/austenlynn.dev',
@@ -30,6 +32,6 @@ export const site = {
 
 export const nav = [
   { href: '/work/', label: 'Work' },
-  { href: '/#process', label: 'Process' },
+  { href: '/#process', label: 'How I work' },
   { href: '/about/', label: 'About' },
 ] as const;

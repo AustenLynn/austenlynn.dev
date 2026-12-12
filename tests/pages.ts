@@ -5,7 +5,8 @@ import { projects } from '../src/data/projects';
 export const pages = [
   '/',
   '/work/',
-  ...projects.map((p) => `/work/${p.slug}/`),
+  // Listed explicitly too, so its checks fail until the case study exists.
+  ...new Set([...projects.map((p) => `/work/${p.slug}/`), '/work/pronatura-report-service/']),
   '/about/',
   '/contact/',
   '/contact/thanks/',

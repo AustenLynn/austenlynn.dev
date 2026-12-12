@@ -20,6 +20,9 @@ concurrency:
 env:
   NODE_VERSION: '24'
   ASTRO_TELEMETRY_DISABLED: '1'
+  # TODO(owner) placeholders may be built for review on branches and pull
+  # requests; on main the build fails if any remain (scripts/check-todos.mjs).
+  ALLOW_TODO: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
 
 jobs:
   site:
@@ -126,6 +129,7 @@ jobs:
           docker build
           --build-arg SITE_URL=http://localhost:8080
           --build-arg PUBLIC_CONTACT_ENDPOINT=https://contact-endpoint.test/
+          --build-arg "ALLOW_TODO=$ALLOW_TODO"
           -t site:test .
 
       - name: Run

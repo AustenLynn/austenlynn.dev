@@ -30,31 +30,23 @@ import Icon from './Icon.astro';
   </div>
 
   <label class="field">
-    <span>What do you need built?</span>
+    <span>
+      Company <em>(optional)</em>
+    </span>
+    <input type="text" name="company" autocomplete="organization" maxlength="100" />
+  </label>
+
+  <label class="field">
+    <span>What’s the role?</span>
     <textarea
       name="message"
       rows="6"
       required
       minlength="20"
       maxlength="4000"
-      placeholder="Who is it for, what should it do, and what happens today without it?"
+      placeholder="The role, the team, and a link to the posting if there is one."
     ></textarea>
   </label>
-
-  <div class="row">
-    <label class="field">
-      <span>
-        Budget <em>(optional)</em>
-      </span>
-      <input type="text" name="budget" maxlength="100" placeholder="A rough range is fine" />
-    </label>
-    <label class="field">
-      <span>
-        Timeline <em>(optional)</em>
-      </span>
-      <input type="text" name="timeline" maxlength="100" placeholder="For example: live by March" />
-    </label>
-  </div>
 
   <!-- Left empty by people; filled in by most spam scripts. -->
   <div class="trap" aria-hidden="true">
@@ -70,7 +62,8 @@ import Icon from './Icon.astro';
       <Icon name="arrow-right" />
     </button>
     <p class="small">
-      I only use what you send to reply to you. See the <a href="/privacy/">privacy notice</a>.
+      I reply personally, usually within two working days. I only use what you send to reply to you.
+      See the <a href="/privacy/">privacy notice</a>.
     </p>
   </div>
 

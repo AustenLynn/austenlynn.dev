@@ -76,14 +76,18 @@ const jsonLd = [
           <dt>Year</dt>
           <dd>{project.year}</dd>
         </div>
-        {project.repo && (
+        {(project.repo || project.repoNote) && (
           <div>
             <dt>Source</dt>
             <dd>
-              <a class="text-link" href={project.repo} rel="noopener">
-                View on GitHub
-                <Icon name="arrow-up-right" />
-              </a>
+              {project.repo ? (
+                <a class="text-link" href={project.repo} rel="noopener">
+                  View on GitHub
+                  <Icon name="arrow-up-right" />
+                </a>
+              ) : (
+                project.repoNote
+              )}
             </dd>
           </div>
         )}
