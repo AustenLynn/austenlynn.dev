@@ -83,7 +83,7 @@ waits for your wording approval, but it can run in parallel.
 | Task                                                                                                                                                                                                                                                                                                                                                                   | Test that must fail first                                   |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | 0.1 Install Node 24 and Chromium locally (D1). Run the four existing checks on the unchanged branch and record the results.                                                                                                                                                                                                                                            | None. This step only proves the starting point is green.    |
-| 0.2 Lighthouse baseline on the **unchanged** build: `@lhci/cli` with mobile settings, 5 runs per page, median, on `/`, `/work/`, `/work/evamed/`, `/about/`, `/contact/`. Also on the live site through the PageSpeed Insights API, which also reports whether Chrome real-user data (CrUX) exists yet. Saved to `docs/perf/2026-12-11-baseline.md` with the commands. | None. This is a measurement, taken with no change in place. |
+| 0.2 Lighthouse baseline on the **unchanged** build: `@lhci/cli` with mobile settings, 5 runs per page, median, on `/`, `/work/`, `/work/evamed/`, `/about/`, `/contact/`. Also on the live site through the PageSpeed Insights API, which also reports whether Chrome real-user data (CrUX) exists yet. Saved to `docs/perf/2026-12-12-baseline.md` with the commands. | None. This is a measurement, taken with no change in place. |
 
 ### Part C: technical SEO / GEO
 
@@ -198,7 +198,7 @@ TTFB and LCP before and after, from the 0.2 method and from real-user data.
 
 1. This plan, then the branch with all checks green, with the local results
    pasted.
-2. `docs/perf/2026-12-11-baseline.md`, `docs/eval/<date>.md`,
+2. `docs/perf/2026-12-12-baseline.md`, `docs/eval/<date>.md`,
    `docs/runbook.md`, `docs/case-study-site-ops.md` (recruiter-facing:
    problem, design, safeguards, measured results).
 3. A closing message with CV lines in the form

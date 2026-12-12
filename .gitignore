@@ -32,3 +32,4 @@ playwright-report/
 
 # names the state bucket, which includes the AWS account id
 infra/backend.hcl
+.lighthouseci/
