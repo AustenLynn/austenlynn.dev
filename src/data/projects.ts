@@ -37,6 +37,8 @@ export type Project = {
   repo?: string;
   /** shown instead of a repository link, for example when the code is private */
   repoNote?: string;
+  /** the running product, shown as "Live platform" (not source code) */
+  live?: string;
   /**
    * Where the numbers on the page come from. Each source is a text file in
    * content/sources/; the site-ops agent checks every fact against it.
@@ -116,7 +118,8 @@ export const projects: Project[] = [
         ],
       },
     ],
-    repo: 'https://github.com/AustenLynn/evamed-monorepo',
+    // The repository is private, so link to the running platform instead.
+    live: 'https://dev.evamediber.click/auth/login',
     accent: 'mint',
   },
   {

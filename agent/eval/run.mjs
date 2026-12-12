@@ -46,13 +46,9 @@ for (const f of real.list('dist/').filter((f) => /\.(html|txt|xml|json)$/.test(f
 }
 // Real findings on the current build that are not placeholders, fixed in the
 // base for the same reason (each is listed under "The real build").
-const BASE_FIXES = [
-  {
-    why: 'the EVAMED repository is private, so its link answers 404 to visitors',
-    find: 'https://github.com/AustenLynn/evamed-monorepo',
-    replace: 'https://github.com/AustenLynn',
-  },
-];
+// None at the moment: the private EVAMED repository link (404 to visitors)
+// was replaced with the live platform on 2026-12-12.
+const BASE_FIXES = [];
 for (const fix of BASE_FIXES) {
   for (const f of real.list('dist/').filter((f) => f.endsWith('.html'))) {
     const t = fill[f] ?? real.text(f);

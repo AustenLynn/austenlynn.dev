@@ -91,6 +91,17 @@ const jsonLd = [
             </dd>
           </div>
         )}
+        {project.live && (
+          <div>
+            <dt>Live platform</dt>
+            <dd>
+              <a class="text-link" href={project.live} rel="noopener">
+                Open the live platform
+                <Icon name="arrow-up-right" />
+              </a>
+            </dd>
+          </div>
+        )}
       </dl>
     </header>
 

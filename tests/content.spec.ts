@@ -76,3 +76,18 @@ test('the Pronatura case study has no code link and no radar data', async ({ pag
   expect(text).not.toMatch(/\bpositions?\b/i);
   expect(text).not.toMatch(/offline window/i);
 });
+
+test('the EVAMED case study links to the live platform, not to its private code', async ({
+  page,
+}) => {
+  const res = await page.goto('/work/evamed/');
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole('link', { name: /View on GitHub/ })).toHaveCount(0);
+  await expect(page.locator('a[href*="evamed-monorepo"]')).toHaveCount(0);
+  const meta = page.locator('.meta');
+  await expect(meta.locator('dt', { hasText: 'Live platform' })).toHaveCount(1);
+  await expect(meta.locator('dt', { hasText: 'Source' })).toHaveCount(0);
+  const live = meta.getByRole('link', { name: /Open the live platform/ });
+  await expect(live).toHaveAttribute('href', 'https://dev.evamediber.click/auth/login');
+  await expect(live).toHaveAttribute('rel', /noopener/);
+});

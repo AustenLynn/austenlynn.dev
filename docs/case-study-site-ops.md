@@ -88,7 +88,8 @@ unmeasured until the evaluation runs with an API key.
 Run on the real build, before any seeding, the agent reported two genuine
 problems: placeholders waiting for content, which the production build
 already refuses to ship, and the EVAMED case study's source link pointing to a
-private repository, so every visitor who clicks it gets a 404.
+private repository, so every visitor who clicks it gets a 404. That link now
+points to the live platform instead, and the next run no longer reports it.
 
 ## Built with
 
