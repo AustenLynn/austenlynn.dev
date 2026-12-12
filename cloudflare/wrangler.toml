@@ -1,0 +1,35 @@
+# Cloudflare Worker with static assets for austenlynn.dev (Part E, option b).
+# NOT DEPLOYED. Follow docs/cloudflare-apply.md; nothing here changes DNS.
+#
+# The build (dist/) is uploaded as static assets. worker.mjs runs first on
+# every request to send the same headers as the Nginx container and to
+# handle /healthz and /api/vitals. Run wrangler from this directory.
+
+name = "austenlynn-site"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+not_found_handling = "404-page"        # dist/404.html, with status 404
+html_handling = "auto-trailing-slash"  # /about -> /about/, as Nginx does
+run_worker_first = true                # headers on every response
+
+# No request logs: the privacy notice says no record of visits is kept.
+[observability]
+enabled = false
+
+[vars]
+# The contact form's Lambda function URL origin (terraform output
+# contact_endpoint, without the path). It goes into the CSP.
+CONTACT_ORIGIN = ""
+# The vitals function URL (terraform output vitals_endpoint). Empty: beacons
+# are accepted and dropped, as in the container without VITALS_ENDPOINT.
+VITALS_ENDPOINT = ""
+
+# Step 6 of the apply plan, once the zone is on Cloudflare:
+# routes = [
+#   { pattern = "austenlynn.dev", custom_domain = true },
+#   { pattern = "www.austenlynn.dev", custom_domain = true },
+# ]

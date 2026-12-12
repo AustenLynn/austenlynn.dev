@@ -1,0 +1,53 @@
+{
+  "headers": [
+    {
+      "name": "Content-Security-Policy",
+      "value": "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${CONTACT_ORIGIN}; form-action 'self' ${CONTACT_ORIGIN}; manifest-src 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    },
+    {
+      "name": "Strict-Transport-Security",
+      "value": "max-age=63072000"
+    },
+    {
+      "name": "X-Content-Type-Options",
+      "value": "nosniff"
+    },
+    {
+      "name": "X-Frame-Options",
+      "value": "DENY"
+    },
+    {
+      "name": "Referrer-Policy",
+      "value": "strict-origin-when-cross-origin"
+    },
+    {
+      "name": "Permissions-Policy",
+      "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    },
+    {
+      "name": "Cross-Origin-Opener-Policy",
+      "value": "same-origin"
+    }
+  ],
+  "cache": {
+    "default": "no-cache",
+    "rules": [
+      {
+        "pattern": "^/_astro/",
+        "value": "public, max-age=31536000, immutable"
+      },
+      {
+        "pattern": "^/fonts/",
+        "value": "public, max-age=2592000"
+      },
+      {
+        "pattern": "^/og/",
+        "value": "public, max-age=604800"
+      },
+      {
+        "pattern": "\\.(?:png|ico|svg|webmanifest)$",
+        "value": "public, max-age=604800"
+      }
+    ]
+  }
+}

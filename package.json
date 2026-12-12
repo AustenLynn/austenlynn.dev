@@ -16,7 +16,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:functions": "node --test \"functions/**/*.test.mjs\"",
-    "test:unit": "node --test \"lib/**/*.test.mjs\" \"agent/**/*.test.mjs\"",
+    "test:unit": "node --test \"lib/**/*.test.mjs\" \"agent/**/*.test.mjs\" \"cloudflare/**/*.test.mjs\"",
     "test:e2e": "playwright test",
     "og": "node scripts/build-og.mjs",
     "perf": "lhci collect && lhci assert && node scripts/lh-summary.mjs",
