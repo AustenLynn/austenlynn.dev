@@ -26,6 +26,11 @@ FROM nginxinc/nginx-unprivileged:stable-alpine
 ARG PUBLIC_CONTACT_ENDPOINT=
 ENV CONTACT_ORIGIN=${PUBLIC_CONTACT_ENDPOINT}
 
+# Where Nginx forwards /api/vitals (empty: accepted and dropped). The local
+# resolver setting lets Nginx look up the function's address at run time.
+ARG VITALS_ENDPOINT=
+ENV VITALS_ENDPOINT=${VITALS_ENDPOINT} NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
+
 USER root
 RUN rm -f /etc/nginx/conf.d/default.conf
 USER nginx

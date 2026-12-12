@@ -80,10 +80,12 @@ to attach the custom domain.
 
 ## Privacy by construction
 
-No cookies, analytics or third-party requests. Fonts are self-hosted. The
+No cookies, tracking or third-party requests. Fonts are self-hosted. The
 web server keeps no access log. The contact function never logs or stores a
 message; it keeps only a salted, daily-rotating hash of the sender's address
-for rate limiting, which expires after 24 hours.
+for rate limiting, which expires after 24 hours. Page-speed measurement
+(`src/scripts/vitals.ts`) sends one report per page view to the site itself,
+without any identifier, and skips browsers that send Global Privacy Control.
 
 ## Licence
 

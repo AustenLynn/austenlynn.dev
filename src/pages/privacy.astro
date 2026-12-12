@@ -6,7 +6,7 @@ import { site } from '../data/site';
 <Legal
   title="Privacy notice"
   description="What this site collects (very little), why, where it goes and how to have it removed."
-  intro="The short version: this site sets no cookies, runs no analytics and loads nothing from other companies. The only personal information it handles is what you choose to send through the contact form."
+  intro="The short version: this site sets no cookies, does not track you and loads nothing from other companies. It measures how fast its pages load, without identifying anyone. The only personal information it handles is what you choose to send through the contact form."
 >
   <h2>Who is responsible</h2>
   <p>
@@ -20,7 +20,7 @@ import { site } from '../data/site';
 
   <h3>When you browse the site</h3>
   <p>
-    Nothing is stored about you. There are no cookies, no local storage, no analytics, no
+    Nothing is stored about you. There are no cookies, no local storage, no tracking analytics, no
     advertising and no fingerprinting. Fonts, styles and scripts are all served from this site, so
     your browser does not contact any other company when you load a page.
   </p>
@@ -29,6 +29,20 @@ import { site } from '../data/site';
     browser type) to the server so the page can be delivered. The web server is configured not to
     keep a log of visits. The hosting provider may process this technical data briefly to deliver
     pages and protect its network.
+  </p>
+
+  <h3>How fast pages load</h3>
+  <p>
+    To keep the site fast, your browser sends one small report when you leave a page: how quickly
+    the page loaded and responded (the measurements known as Core Web Vitals), the page’s address
+    without anything added to it, and whether you are on a phone or a computer. The report does not
+    include your IP address, your browser’s details or anything else that could identify you, and
+    nothing is stored in your browser to recognise you later.
+  </p>
+  <p>
+    The report goes to this site, which passes it on to Amazon Web Services without your IP address.
+    The figures are kept for 90 days and are only looked at as totals, such as how quickly most
+    pages load. If your browser sends the Global Privacy Control signal, no report is sent at all.
   </p>
 
   <h3>When you send the contact form</h3>
@@ -63,14 +77,14 @@ import { site } from '../data/site';
   <p>
     Where data protection law such as the GDPR applies, I rely on two grounds: taking steps at your
     request before entering into a contract (answering your enquiry), and my legitimate interest in
-    running a secure website and keeping a record of business correspondence.
+    running a secure, fast website and keeping a record of business correspondence.
   </p>
 
   <h2>Who else handles the information</h2>
   <ul>
     <li>
-      <strong>Amazon Web Services</strong> hosts this site and delivers contact form messages by
-      email. Servers are in the United States.
+      <strong>Amazon Web Services</strong> hosts this site, delivers contact form messages by email
+      and holds the page-speed figures. Servers are in the United States.
     </li>
     <li>
       <strong>My email provider</strong> stores the messages I receive, like any other email.
@@ -92,6 +106,7 @@ import { site } from '../data/site';
     <li>
       The abuse-prevention fingerprint expires after 24 hours and is removed within a few days.
     </li>
+    <li>Page-speed figures are deleted after 90 days.</li>
   </ul>
 
   <h2>Your choices and rights</h2>

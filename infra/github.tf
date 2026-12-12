@@ -63,11 +63,11 @@ data "aws_iam_policy_document" "github_deploy" {
     resources = ["*"]
   }
 
-  # Ship new code for the contact function (its settings stay in Terraform).
+  # Ship new code for the two functions (their settings stay in Terraform).
   statement {
     sid       = "UpdateContactFunctionCode"
     actions   = ["lambda:UpdateFunctionCode", "lambda:GetFunction", "lambda:GetFunctionConfiguration"]
-    resources = [aws_lambda_function.contact.arn]
+    resources = [aws_lambda_function.contact.arn, aws_lambda_function.vitals.arn]
   }
 }
 

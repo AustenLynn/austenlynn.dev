@@ -30,3 +30,12 @@ output "inbox_verification_status" {
   description = "SUCCESS once the verification link SES emailed has been clicked."
   value       = aws_sesv2_email_identity.inbox.verification_status
 }
+
+output "vitals_endpoint" {
+  description = "Function URL Nginx forwards /api/vitals to (repository variable VITALS_ENDPOINT)."
+  value       = aws_lambda_function_url.vitals.function_url
+}
+
+output "vitals_function_name" {
+  value = aws_lambda_function.vitals.function_name
+}

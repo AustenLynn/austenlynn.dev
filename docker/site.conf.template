@@ -1,5 +1,11 @@
-# Nginx site config. The official image fills in ${CONTACT_ORIGIN} at start-up
-# (envsubst on /etc/nginx/templates); every other $variable is left alone.
+# Nginx site config. The official image fills in ${CONTACT_ORIGIN},
+# ${VITALS_ENDPOINT} and ${NGINX_LOCAL_RESOLVERS} at start-up (envsubst on
+# /etc/nginx/templates); every other $variable is left alone.
+
+# Real-user performance beacons: a generous overall cap, not per visitor, so
+# no visitor address is kept even in memory.
+limit_req_zone $server_name zone=vitals:1m rate=20r/s;
+limit_req_status 429;
 
 # How long browsers may keep each kind of file.
 map $uri $site_cache {
@@ -53,6 +59,34 @@ server {
   location = /healthz {
     default_type text/plain;
     return 200 "ok\n";
+  }
+
+  # Real-user performance beacon (src/scripts/vitals.ts), forwarded to the
+  # vitals function. The visitor's address, browser and cookies are not
+  # passed on. Without an endpoint (tests, local images) it is accepted and
+  # dropped.
+  location = /api/vitals {
+    if ($request_method != POST) {
+      return 405;
+    }
+    client_max_body_size 1k;
+    limit_req zone=vitals burst=40 nodelay;
+
+    set $vitals_upstream "${VITALS_ENDPOINT}";
+    if ($vitals_upstream = "") {
+      return 204;
+    }
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=60s ipv6=off;
+    proxy_pass $vitals_upstream;
+    proxy_ssl_server_name on;
+    proxy_set_header X-Forwarded-For "";
+    proxy_set_header X-Real-IP "";
+    proxy_set_header User-Agent "";
+    proxy_set_header Cookie "";
+    proxy_set_header Referer "";
+    proxy_set_header Accept-Language "";
+    proxy_connect_timeout 3s;
+    proxy_read_timeout 5s;
   }
 
   location / {

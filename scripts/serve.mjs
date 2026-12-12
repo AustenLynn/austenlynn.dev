@@ -36,6 +36,12 @@ async function resolve(urlPath) {
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
+  // Nginx forwards this to the vitals function; locally it is accepted and dropped.
+  if (pathname === '/api/vitals') {
+    req.resume();
+    res.writeHead(req.method === 'POST' ? 204 : 405).end();
+    return;
+  }
   const found = await resolve(pathname);
   if (found?.redirect) {
     res.writeHead(301, { location: found.redirect }).end();

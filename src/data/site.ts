@@ -25,7 +25,7 @@ export const site = {
   legalName: 'Miguel Angel Alvarez Hernandez',
   city: 'Mexico City',
   country: 'Mexico',
-  lastLegalUpdate: '2026-12-10',
+  lastLegalUpdate: '2026-12-12',
 } as const;
 
 export const nav = [

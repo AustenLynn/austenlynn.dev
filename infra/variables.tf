@@ -81,3 +81,9 @@ locals {
 
   contact_from = var.contact_from != "" ? var.contact_from : var.contact_to
 }
+
+variable "vitals_retention_days" {
+  description = "Days to keep real-user performance samples (stated in the privacy notice)."
+  type        = number
+  default     = 90
+}

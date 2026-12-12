@@ -162,6 +162,8 @@ jobs:
       SITE_URL: ${{ vars.SITE_URL }}
       PUBLIC_CONTACT_ENDPOINT: ${{ vars.PUBLIC_CONTACT_ENDPOINT }}
       CONTACT_FUNCTION: ${{ vars.CONTACT_FUNCTION }}
+      VITALS_ENDPOINT: ${{ vars.VITALS_ENDPOINT }}
+      VITALS_FUNCTION: ${{ vars.VITALS_FUNCTION }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -181,6 +183,7 @@ jobs:
           docker build
           --build-arg "SITE_URL=$SITE_URL"
           --build-arg "PUBLIC_CONTACT_ENDPOINT=$PUBLIC_CONTACT_ENDPOINT"
+          --build-arg "VITALS_ENDPOINT=$VITALS_ENDPOINT"
           -t "site:$GITHUB_SHA" .
 
       - name: Push the image to Lightsail
@@ -226,3 +229,14 @@ jobs:
           cd ../..
           aws lambda update-function-code --function-name "$CONTACT_FUNCTION" \
             --zip-file fileb://contact.zip --query 'LastUpdateStatus' --output text
+
+      # Skipped until the vitals function exists (VITALS_FUNCTION is set
+      # after its Terraform apply; see docs/plans/vitals-apply.md).
+      - name: Update the vitals function code
+        if: env.VITALS_FUNCTION != ''
+        run: |
+          cd functions/vitals
+          zip -q -j ../../vitals.zip index.mjs logic.mjs
+          cd ../..
+          aws lambda update-function-code --function-name "$VITALS_FUNCTION" \
+            --zip-file fileb://vitals.zip --query 'LastUpdateStatus' --output text
