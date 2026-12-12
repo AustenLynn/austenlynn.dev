@@ -12,8 +12,12 @@ For the owner. Nothing here has been applied. The code is on the branch
 | Site               | Pages send one beacon per view to `/api/vitals`; Nginx forwards it to the function.                                                                                         |
 
 Expected cost: Lambda and CloudWatch Logs at portfolio traffic are cents a
-month. Reserved concurrency is 2, so a flood of requests is refused rather
-than billed.
+month. To cap it against a flood of fake requests sent straight to the
+function, set `vitals_reserved_concurrency = 2` in `terraform.tfvars`, but
+only if `aws lambda get-account-settings --query AccountLimit` shows a
+concurrency limit well above 10 (new accounts are often capped at 10, and
+AWS then refuses any reservation). Nginx rate-limits the site's own route
+either way.
 
 ## Order
 

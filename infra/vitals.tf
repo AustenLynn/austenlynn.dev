@@ -54,8 +54,8 @@ resource "aws_lambda_function" "vitals" {
   memory_size      = 128
   timeout          = 3
 
-  # Caps cost and abuse: at most this many samples are handled at once.
-  reserved_concurrent_executions = 2
+  # Caps cost and abuse when set (see the variable). -1 means no cap.
+  reserved_concurrent_executions = var.vitals_reserved_concurrency
 
   depends_on = [aws_cloudwatch_log_group.vitals, aws_iam_role_policy.vitals]
 }
