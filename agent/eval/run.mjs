@@ -224,6 +224,18 @@ ${commit}, Node ${process.version}, Chromium ${browserVersion}${withTriage ? `, 
 | --- | --- | --- | --- | --- | --- |
 ${results.map(row).join('\n')}
 
+## Limits
+
+- The checks and these cases were written together, by the same author, so
+  the detection rate shows that each kind of regression on the list is
+  caught on this site; it is not a blind benchmark. New kinds of
+  regression need a new case before they count.
+- One browser (desktop Chromium, 1280 by 800) and one network: the
+  cross-browser and phone runs live in the end-to-end tests, and external
+  link results depend on the sites linked to.
+- Layout shift is measured for 1.5 s after load; a shift later than that is
+  not seen.
+
 ## The real build
 
 On the build as it is (placeholders not filled), the agent reports
