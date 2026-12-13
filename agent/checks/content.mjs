@@ -7,11 +7,14 @@ import { finding } from '../findings.mjs';
 const UNIT = '(?:ms|s|Hz|kHz|MHz|KiB|MiB|GiB|kB|KB|MB|GB|fps|px|%|x|×)';
 const NUMBER = new RegExp(`(?<![\\w.])(\\d+(?:[.,]\\d+)*)(\\+)?(?:\\s?(${UNIT}))?(?![\\w])`, 'g');
 const isYear = (n) => /^(19|20)\d\d$/.test(n);
+// ISO dates (2026-12-12, 2026-06): a date in a source must not vouch for a
+// "12" on the page, so dates are removed before numbers are read.
+const ISO_DATE = /(?<![\w.-])(19|20)\d\d-[01]\d(?:-[0-3]\d)?(?![\w-])/g;
 
-/** Numbers in a text, as "320+", "50Hz", "1s". Years are left out. */
+/** Numbers in a text, as "320+", "50Hz", "1s". Years and ISO dates are left out. */
 export function numbersIn(text) {
   const out = [];
-  for (const m of text.matchAll(NUMBER)) {
+  for (const m of text.replace(ISO_DATE, ' ').matchAll(NUMBER)) {
     const [, n, plus = '', unit = ''] = m;
     if (isYear(n) && !unit) continue;
     out.push({ token: `${n}${plus}${unit}`, number: n, unit });

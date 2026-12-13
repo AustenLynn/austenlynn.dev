@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createSite } from './site.mjs';
 import { checkPage } from './checks/page.mjs';
 import { checkSite } from './checks/site.mjs';
-import { checkContent } from './checks/content.mjs';
+import { checkContent, numbersIn } from './checks/content.mjs';
 import { checkExternal } from './checks/external.mjs';
 import { checkLighthouse } from './checks/lighthouse.mjs';
 import { checkUptime } from './checks/uptime.mjs';
@@ -172,6 +172,21 @@ test('content check: every number on a case study must appear in its sources', (
   const found = checkContent({ snapshots: changed, sources });
   assert.deepEqual(checks(found), ['content-number']);
   assert.match(found[0].evidence, /75 ?Hz/);
+});
+
+test('content check: dates are not numbers, in sources or on the page', () => {
+  // "2026-12-12" in a source must not vouch for a "12" on the page.
+  const sources = { drone: 'Measured 2026-12-12 (and 2026-06): more than 10 hours a month.' };
+  const ok = [snap('/work/drone/', { factText: 'More than 10 hours a month, as of 2026-12-12.' })];
+  assert.deepEqual(checkContent({ snapshots: ok, sources }), []);
+  const changed = [snap('/work/drone/', { factText: 'More than 12 hours a month.' })];
+  const found = checkContent({ snapshots: changed, sources });
+  assert.deepEqual(checks(found), ['content-number']);
+  assert.match(found[0].evidence, /"12"/);
+  assert.deepEqual(
+    numbersIn('2026-12-12, 2026-06 and 1.5 s').map((n) => n.token),
+    ['1.5s'],
+  );
 });
 
 test('content check ignores years and pages without sources', () => {

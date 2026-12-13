@@ -49,8 +49,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    // TODO(owner): update from evamed-monorepo docs/case-study*.md and add it
-    // to content/sources/ so the agent can check the numbers.
+    // Every figure here is in content/sources/evamed.md, with where it comes
+    // from in the EVAMED repository.
     slug: 'evamed',
     order: 1,
     title: 'EVAMED',
@@ -58,8 +58,8 @@ export const projects: Project[] = [
     oneLiner:
       'A life-cycle assessment platform that tells architects the environmental cost of a building before it is built.',
     summary:
-      'EVAMED lets architects and engineers model a building stage by stage, from materials to demolition, and see its environmental impact. I took over an existing codebase, merged it into one repository, modernised it and now ship every change through an automated pipeline.',
-    role: 'Lead developer: front end, API, data, infrastructure',
+      'EVAMED lets architects and engineers model a building stage by stage, from materials to demolition, and see its environmental impact. I joined after the original team left and continued development of the platform: I merged it into one repository, modernised it, and every change now ships through an automated pipeline.',
+    role: 'Full-Stack Web Development Intern, Universidad Iberoamericana',
     year: '2026',
     stack: [
       'Angular 22',
@@ -68,6 +68,7 @@ export const projects: Project[] = [
       'Django REST Framework',
       'PostgreSQL 17',
       'Firebase Auth',
+      'Claude Haiku 5.5',
       'Docker',
       'Terraform',
       'AWS Lightsail',
@@ -75,10 +76,13 @@ export const projects: Project[] = [
     ],
     facts: [
       {
-        value: '4',
-        label: 'life-cycle stages modelled: production, construction, use, end of life',
+        value: '87.6%',
+        label: 'of AI translations pass all seven checks (134/153, measured)',
       },
-      { value: '320+', label: 'commits since taking the project over' },
+      {
+        value: '370+',
+        label: 'commits since the platform moved into one repository (June 2026)',
+      },
       { value: '0', label: 'AWS keys stored in the pipeline; deploys use short-lived logins' },
     ],
     flow: [
@@ -87,7 +91,7 @@ export const projects: Project[] = [
       { label: 'Django API', note: 'REST, token-verified' },
       [
         { label: 'PostgreSQL', note: 'projects, catalogues' },
-        { label: 'Impact data', note: 'ecoinvent, ECO Platform' },
+        { label: 'Impact data', note: 'ecoinvent, EPiC, EPDs' },
       ],
     ],
     flowCaption:
@@ -112,48 +116,99 @@ export const projects: Project[] = [
         ],
       },
       {
+        heading: 'Measuring the AI feature',
+        body: [
+          'Material descriptions from ecoinvent and other databases arrive in English, so the explorer translates them into Mexican Spanish with Claude Haiku 5.5 on request. I built an evaluation for it: 51 real catalogue descriptions, each translated 3 times and scored by seven deterministic checks covering numbers, URLs, standards, brands, language, clean output and length.',
+          'The prompt in production passes every check on 87.6% of translations (134/153). A one-line change reaches 96.7% (148/153), but I haven’t shipped it, because it broke one item. 300 translations cost about USD 0.06.',
+        ],
+      },
+      {
         heading: 'How it ships',
         body: [
-          'The whole environment is described in Terraform. Merging to the main branch runs the back-end, front-end and audit jobs, and only then deploys. The pipeline logs in to AWS with a short-lived identity, so no long-lived keys sit in the repository settings.',
+          'The whole environment is described in Terraform. Merging to the main branch runs the back-end, front-end and audit jobs, and only then deploys to the live dev environment. The pipeline logs in to AWS with a short-lived identity, so no long-lived keys sit in the repository settings.',
+          'Before the December redesign reached the main branch, I ran an end-to-end QA pass on an isolated copy of the stack that found and fixed 12 bugs, including an Excel import that silently dropped data and deletes with no confirmation. 674 front-end tests passed, and the API logged 0 server errors for the whole run.',
         ],
       },
     ],
+    sources: ['evamed.md'],
     // The repository is private, so link to the running platform instead.
     live: 'https://dev.evamediber.click/auth/login',
     accent: 'mint',
   },
   {
-    // TODO(owner): replace every placeholder with text and measured results
-    // from the report service's docs/case-study*.md. No radar data (positions,
-    // tracks, offline windows) may appear here; a test enforces it.
+    // Every figure here is in content/sources/pronatura.md. No radar data
+    // (positions, tracks, offline windows) may appear here; a test enforces it.
     slug: 'pronatura-report-service',
     order: 2,
     title: 'Pronatura report service',
     kicker: 'Reporting service',
-    oneLiner: 'TODO(owner): one line on what the report service does and for whom.',
-    summary: 'TODO(owner): two or three sentences: the problem, what you built, the result.',
-    role: 'TODO(owner): your role',
-    year: 'TODO(owner)',
-    stack: ['TODO(owner)'],
+    oneLiner:
+      'A service that builds Pronatura Noroeste’s monthly radar activity reports for six marine conservation sites and emails them, with a failure-triage agent that never sees the radar data.',
+    summary:
+      'Pronatura Noroeste compiled a monthly activity report for each of its six marine radar sites by hand. I built a Python service, now running in production, that downloads each site’s data from the ProtectedSeas M2 API, renders a branded PDF and emails it on a schedule. I then added checks that recount every report before it is sent, and an agent that diagnoses failed runs.',
+    role: 'Volunteer Software Developer, Pronatura Noroeste',
+    year: 'June–August 2026',
+    stack: [
+      'Python 3.12',
+      'Flask 3.1',
+      'HTMX',
+      'APScheduler',
+      'WeasyPrint',
+      'SQLite',
+      'Claude Haiku 5.5',
+      'Docker',
+      'Caddy',
+      'Terraform',
+      'AWS Lightsail',
+      'GitHub Actions',
+    ],
     facts: [
-      { value: 'TODO(owner)', label: 'TODO(owner): a measured result and how it was measured' },
+      {
+        value: '27/27',
+        label: 'rule-decided failure cases classified correctly (33-case labelled set)',
+      },
+      { value: '13 ms', label: 'from a failed run to its alert, in-process (was days)' },
+      { value: '186', label: 'tests passing, up from 116' },
     ],
     flow: [
-      { label: 'TODO(owner)', note: 'where the data comes from' },
-      { label: 'Report service', note: 'TODO(owner)' },
-      { label: 'TODO(owner)', note: 'who reads the report', kind: 'person' },
+      { label: 'ProtectedSeas M2 API', note: 'monthly radar data per site' },
+      { label: 'Report service', note: 'recount, PDF, email; triage on failure' },
+      { label: 'Recipients', note: 'each site’s mailing list', kind: 'person' },
     ],
-    flowCaption: 'TODO(owner): one sentence on how data moves through the service.',
+    flowCaption:
+      'Each month the service downloads every site’s data, checks the totals against an independent recount, renders the PDF and emails it. A failed step goes to the triage agent with the radar data stripped out.',
     sections: [
-      { heading: 'The problem', body: ['TODO(owner)'] },
-      { heading: 'What I built', body: ['TODO(owner)'] },
+      {
+        heading: 'The problem',
+        body: [
+          'Each month, someone at Pronatura Noroeste compiled an activity report for each of six marine radar sites by hand: more than 10 hours of work a month, by staff estimate. When a run failed, nobody found out until days after the report was due, and nothing checked that a report’s numbers were right before it reached partners.',
+        ],
+      },
+      {
+        heading: 'What I built',
+        body: [
+          'A Python service that runs on a monthly schedule: it downloads each site’s data from the ProtectedSeas M2 API, aggregates the month, renders a branded PDF with WeasyPrint and emails it to that site’s recipients. It is deployed on AWS and already sends the monthly reports.',
+        ],
+        points: [
+          'An admin panel in Spanish, built with Flask and HTMX, where staff manage sites, recipients and schedules, rerun a month and download past reports.',
+          'Reconciliation: before any email goes out, the report’s totals are compared with an independent recount on a separate code path, plus data-quality checks. Any mismatch blocks the send until an admin approves an audited override.',
+          'Failure triage: rules classify the known failures (403, 429, server errors, timeouts, email, rendering, configuration). Only when they can’t decide is Claude Haiku 5.5 asked, and it can only answer with one of nine categories. It proposes one action from a fixed list of five, nothing runs without a staff click, and every proposal, decision and outcome goes into an append-only audit log.',
+          'Privacy: a tested redaction layer that only lets listed fields through keeps radar data and free-form error text away from the model.',
+          'Production on AWS Lightsail, built with Terraform: Route 53 health check, SNS alerts, nightly S3 backups and daily snapshots. Deploys run from GitHub Actions through OIDC, with an automatic rollback if the health check fails, and an hourly watchdog catches runs that never start.',
+        ],
+      },
       {
         heading: 'Results',
-        body: ['TODO(owner): measured results, each with how it was measured'],
+        body: [
+          'On a set of 33 labelled failure cases (3 from real incidents, 30 synthetic variants), the rules classified all 27 they handle correctly. The 6 cases left to the model haven’t been measured yet.',
+          'No proposal can fall outside the action list; a test checks this.',
+          'A failed run triggers its alert 13 ms later, measured inside the service, and the email then takes a few seconds. Before, failures were noticed days later, according to the operator. A run that never starts is caught within about 7 hours.',
+          'The test suite grew from 116 to 186 tests.',
+        ],
       },
     ],
     repoNote: 'Private repository',
-    sources: [],
+    sources: ['pronatura.md'],
     accent: 'mint',
   },
   {

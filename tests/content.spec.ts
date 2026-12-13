@@ -69,6 +69,7 @@ test('the Pronatura case study has no code link and no radar data', async ({ pag
   expect(res?.status()).toBe(200);
   await expect(page.getByRole('link', { name: /View on GitHub/ })).toHaveCount(0);
   await expect(page.locator('.meta')).toContainText('Private repository');
+  await expect(page.locator('.meta')).toContainText('June–August 2026');
   const text = await page.locator('main').innerText();
   // Radar positions, tracks and offline windows must never be published.
   expect(text).not.toMatch(/-?\d{1,3}\.\d{4,}/); // coordinates
