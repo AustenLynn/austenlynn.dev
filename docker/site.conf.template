@@ -32,8 +32,8 @@ server {
   # No record of visits is kept (see the privacy notice). Errors still log.
   access_log off;
 
-  # Text files (robots.txt, llms.txt) carry non-ASCII names; say they are UTF-8.
-  charset utf-8;
+  # Text files (robots.txt, llms.txt) carry non-ASCII names; say they are UTF-8
+  # (the charset itself is set above).
   charset_types text/plain text/css application/javascript application/json application/xml text/xml;
 
   gzip on;
