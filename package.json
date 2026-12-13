@@ -10,24 +10,32 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/check-todos.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:functions": "node --test \"functions/**/*.test.mjs\"",
+    "test:unit": "node --test \"lib/**/*.test.mjs\" \"agent/**/*.test.mjs\" \"cloudflare/**/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "og": "node scripts/build-og.mjs"
+    "og": "node scripts/build-og.mjs",
+    "perf": "lhci collect && lhci assert && node scripts/lh-summary.mjs",
+    "eval:agent": "node agent/eval/run.mjs",
+    "site-ops": "node agent/run.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "web-vitals": "^6.2.3"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.65.1",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",

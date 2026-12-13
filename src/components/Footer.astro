@@ -1,6 +1,7 @@
 ---
 import { nav, site } from '../data/site';
 import Icon from './Icon.astro';
+import { cvPath, hasCv } from '../data/cv';
 
 const year = new Date().getFullYear();
 ---
@@ -9,7 +10,8 @@ const year = new Date().getFullYear();
   <div class="wrap grid">
     <div class="about">
       <p class="name">{site.name}</p>
-      <p class="muted">{site.role}. Working remotely with clients anywhere.</p>
+      <p class="alias mono">{site.alias} online</p>
+      <p class="muted">{site.role}. Based in Mexico City. Open to remote.</p>
       <p class="promise">
         <span class="dot" aria-hidden="true"></span>
         No cookies. No trackers. No ads.
@@ -25,7 +27,7 @@ const year = new Date().getFullYear();
           </li>
         ))}
         <li>
-          <a href="/contact/">Start a project</a>
+          <a href="/contact/">Get in touch</a>
         </li>
       </ul>
     </nav>
@@ -33,6 +35,13 @@ const year = new Date().getFullYear();
     <nav aria-label="Elsewhere and legal">
       <p class="col-title">Elsewhere</p>
       <ul role="list">
+        {hasCv && (
+          <li>
+            <a href={cvPath} download>
+              CV (PDF)
+            </a>
+          </li>
+        )}
         <li>
           <a href={site.github} rel="me noopener">
             <Icon name="github" />
@@ -69,6 +78,11 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  .alias {
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    color: var(--subtle);
+  }
   .site-footer {
     margin-top: var(--section);
     padding-block: 4rem 2rem;

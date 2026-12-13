@@ -20,8 +20,25 @@ concurrency:
 env:
   NODE_VERSION: '24'
   ASTRO_TELEMETRY_DISABLED: '1'
+  # TODO(owner) placeholders may be built for review on branches and pull
+  # requests; on main the build fails if any remain (scripts/check-todos.mjs).
+  ALLOW_TODO: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
 
 jobs:
+  workflows:
+    name: workflow lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # actionlint 1.7.12, pinned by the checksum in its release's checksum list.
+      - name: actionlint
+        run: |
+          curl -fsSLo actionlint.tar.gz https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz" | sha256sum -c -
+          tar -xzf actionlint.tar.gz actionlint
+          ./actionlint -color
+
   site:
     name: site (types, tests, build, browser checks)
     runs-on: ubuntu-latest
@@ -44,6 +61,9 @@ jobs:
 
       - name: Contact function tests
         run: npm run test:functions
+
+      - name: Unit tests (validators, agent)
+        run: npm run test:unit
 
       # The browser tests intercept this address, so nothing real is called.
       - name: Build
@@ -68,6 +88,38 @@ jobs:
           path: test-results/
           retention-days: 7
 
+  lighthouse:
+    name: lighthouse (performance budgets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: http://localhost:4322
+          PUBLIC_CONTACT_ENDPOINT: https://contact-endpoint.test/
+
+      # 5 runs per page; the median run must meet every budget in
+      # lighthouserc.cjs, or the job fails and nothing deploys.
+      - name: Lighthouse against the budgets
+        run: npm run perf | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14
+
   infra:
     name: infra (terraform fmt, validate)
     runs-on: ubuntu-latest
@@ -91,12 +143,13 @@ jobs:
           docker build
           --build-arg SITE_URL=http://localhost:8080
           --build-arg PUBLIC_CONTACT_ENDPOINT=https://contact-endpoint.test/
+          --build-arg "ALLOW_TODO=$ALLOW_TODO"
           -t site:test .
 
       - name: Run
         run: |
           docker run -d --name site -p 8080:8080 site:test
-          for i in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             curl -fsS http://localhost:8080/healthz && exit 0
             sleep 1
           done
@@ -113,7 +166,7 @@ jobs:
   deploy:
     name: deploy to Lightsail
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [site, infra, image]
+    needs: [workflows, site, lighthouse, infra, image]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -127,6 +180,8 @@ jobs:
       SITE_URL: ${{ vars.SITE_URL }}
       PUBLIC_CONTACT_ENDPOINT: ${{ vars.PUBLIC_CONTACT_ENDPOINT }}
       CONTACT_FUNCTION: ${{ vars.CONTACT_FUNCTION }}
+      VITALS_ENDPOINT: ${{ vars.VITALS_ENDPOINT }}
+      VITALS_FUNCTION: ${{ vars.VITALS_FUNCTION }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -146,6 +201,7 @@ jobs:
           docker build
           --build-arg "SITE_URL=$SITE_URL"
           --build-arg "PUBLIC_CONTACT_ENDPOINT=$PUBLIC_CONTACT_ENDPOINT"
+          --build-arg "VITALS_ENDPOINT=$VITALS_ENDPOINT"
           -t "site:$GITHUB_SHA" .
 
       - name: Push the image to Lightsail
@@ -170,7 +226,7 @@ jobs:
 
       - name: Wait for the new version to go live
         run: |
-          for i in $(seq 1 90); do
+          for _ in $(seq 1 90); do
             read -r state next <<<"$(aws lightsail get-container-services --service-name "$SERVICE" \
               --query 'containerServices[0].[state,nextDeployment.state]' --output text)"
             echo "service: $state, next deployment: $next"
@@ -191,3 +247,14 @@ jobs:
           cd ../..
           aws lambda update-function-code --function-name "$CONTACT_FUNCTION" \
             --zip-file fileb://contact.zip --query 'LastUpdateStatus' --output text
+
+      # Skipped until the vitals function exists (VITALS_FUNCTION is set
+      # after its Terraform apply; see docs/plans/vitals-apply.md).
+      - name: Update the vitals function code
+        if: env.VITALS_FUNCTION != ''
+        run: |
+          cd functions/vitals
+          zip -q -j ../../vitals.zip index.mjs logic.mjs
+          cd ../..
+          aws lambda update-function-code --function-name "$VITALS_FUNCTION" \
+            --zip-file fileb://vitals.zip --query 'LastUpdateStatus' --output text

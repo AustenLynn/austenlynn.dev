@@ -1,0 +1,88 @@
+name: site-ops
+
+# The site-ops agent (agent/): deterministic checks on the built site, then
+# Claude triages anything found and proposes fixes. Daily on the live
+# configuration, and on every pull request. It reports; it never changes
+# code, merges or deploys. See docs/case-study-site-ops.md.
+on:
+  pull_request:
+  schedule:
+    - cron: '17 6 * * *' # daily, 06:17 UTC
+  workflow_dispatch:
+
+# Enough to read the code and to post one issue or one PR comment. No
+# contents: write, so nothing here can push or merge.
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: site-ops-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24'
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  site-ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      # Built as production would be, placeholders allowed so the agent can
+      # report them instead of the build stopping first.
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: https://austenlynn.dev
+          PUBLIC_CONTACT_ENDPOINT: https://contact-endpoint.test/
+          ALLOW_TODO: '1'
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Uptime history
+        run: git fetch --depth=1 origin uptime-log && git show FETCH_HEAD:uptime.jsonl > uptime.jsonl || true
+
+      # Lighthouse budgets once a day; pull requests already get them from ci.
+      - name: Lighthouse
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: npx lhci collect && npx lhci assert
+
+      - name: Checks and triage
+        run: >-
+          node agent/run.mjs
+          --mode ${{ github.event_name == 'pull_request' && 'pr' || 'schedule' }}
+          --external
+          --uptime uptime.jsonl
+          --lighthouse .lighthouseci/assertion-results.json
+          --out site-ops.json
+          --summary "$GITHUB_STEP_SUMMARY"
+        env:
+          # Absent on pull requests from forks: the checks still run, untriaged.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Post
+        # A fork's token cannot post; its run shows in the job summary instead.
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        run: node agent/github.mjs site-ops.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: site-ops-report
+          path: site-ops.json
+          retention-days: 30

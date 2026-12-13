@@ -84,8 +84,7 @@ export function validate(data, kind = 'json') {
     name: clean(data.name, { singleLine: true }),
     email: clean(data.email, { singleLine: true }),
     message: clean(data.message),
-    budget: clean(data.budget, { singleLine: true }),
-    timeline: clean(data.timeline, { singleLine: true }),
+    company: clean(data.company, { singleLine: true }),
   };
 
   if (!value.name) return fail('Please add your name.');
@@ -94,14 +93,12 @@ export function validate(data, kind = 'json') {
     return fail('Please check your email address.');
   }
   if (value.message.length < LIMITS.messageMin) {
-    return fail('Please tell me a little more about the project.');
+    return fail('Please tell me a little more, at least a sentence or two.');
   }
   if (value.message.length > LIMITS.messageMax) {
     return fail('That message is too long. Please keep it under 4,000 characters.');
   }
-  if (value.budget.length > LIMITS.short || value.timeline.length > LIMITS.short) {
-    return fail('The budget or timeline is too long.');
-  }
+  if (value.company.length > LIMITS.short) return fail('The company name is too long.');
   return { ok: true, value };
 }
 
@@ -110,8 +107,7 @@ const fail = (error) => ({ ok: false, error });
 /** The email that lands in the inbox. Plain text only. */
 export function formatEmail(value) {
   const lines = [`Name:     ${value.name}`, `Email:    ${value.email}`];
-  if (value.budget) lines.push(`Budget:   ${value.budget}`);
-  if (value.timeline) lines.push(`Timeline: ${value.timeline}`);
+  if (value.company) lines.push(`Company:  ${value.company}`);
   lines.push(
     '',
     value.message,
@@ -120,7 +116,10 @@ export function formatEmail(value) {
     'Sent from the contact form. Reply to this email to answer the sender.',
   );
   return {
-    subject: `New project enquiry from ${value.name}`.slice(0, 150),
+    subject: `New message from ${value.name}${value.company ? ` (${value.company})` : ''}`.slice(
+      0,
+      150,
+    ),
     text: lines.join('\n'),
   };
 }

@@ -7,15 +7,15 @@ import { site } from '../../data/site';
 const steps = [
   {
     title: 'You send a few lines',
-    body: 'Who it is for and what problem it solves. No specification needed.',
+    body: 'The role, the team and anything I should know. A link to the posting is fine.',
   },
   {
     title: 'I reply personally',
     body: 'Usually within two working days, with questions or a time to talk.',
   },
   {
-    title: 'You get a written scope',
-    body: 'What I would build first, how long it takes and what it costs.',
+    title: 'We talk',
+    body: 'A call at a time that suits you, to see whether it is a good fit both ways.',
   },
 ];
 const origin = Astro.site!.origin;
@@ -23,7 +23,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Start a project',
+    name: 'Contact',
     url: `${origin}/contact/`,
     about: { '@id': `${origin}/#person` },
   },
@@ -31,21 +31,20 @@ const jsonLd = [
 ---
 
 <Base
-  title="Start a project"
-  description="Tell Austen Lynn what you need built. A few lines is enough: who it is for and what problem it solves."
+  title="Contact"
+  description="Contact Miguel Álvarez about a software engineering role. A few lines about the role and the team is enough."
   jsonLd={jsonLd}
 >
   <div class="wrap grid">
     <header class="intro">
       <p class="eyebrow" data-reveal>
-        Start a project
+        Contact
       </p>
       <h1 class="display" data-reveal style="--i:1">
-        Tell me what you <span class="serif">need.</span>
+        Hiring? Let’s <span class="serif">talk.</span>
       </h1>
       <p class="lede" data-reveal style="--i:2">
-        A few lines is enough. If it is not something I can help with, I will say so and point you
-        somewhere better.
+        Tell me about the role in a few lines. I read every message myself.
       </p>
 
       <ol class="steps" role="list" data-reveal style="--i:3">

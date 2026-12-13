@@ -10,6 +10,8 @@ functions
 docs
 tests
 scripts
+# The build's placeholder check runs inside the image build.
+!scripts/check-todos.mjs
 test-results
 playwright-report
 *.md

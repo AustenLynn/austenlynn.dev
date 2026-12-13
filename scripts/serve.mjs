@@ -14,6 +14,7 @@ const types = {
   '.json': 'application/json',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.pdf': 'application/pdf',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
@@ -36,6 +37,12 @@ async function resolve(urlPath) {
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
+  // Nginx forwards this to the vitals function; locally it is accepted and dropped.
+  if (pathname === '/api/vitals') {
+    req.resume();
+    res.writeHead(req.method === 'POST' ? 204 : 405).end();
+    return;
+  }
   const found = await resolve(pathname);
   if (found?.redirect) {
     res.writeHead(301, { location: found.redirect }).end();

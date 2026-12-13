@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { person, site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -12,6 +12,8 @@ interface Props {
   noindex?: boolean;
   /** extra schema.org objects for this page */
   jsonLd?: Record<string, unknown>[];
+  /** the page is about the person (home, about): adds a ProfilePage */
+  profilePage?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   ogImage = 'default',
   noindex = false,
   jsonLd = [],
+  profilePage = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
@@ -27,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const origin = Astro.site!.origin;
 const image = new URL(`/og/${ogImage}.png`, Astro.site);
 
-const baseLd = [
+const baseLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -41,10 +44,12 @@ const baseLd = [
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${origin}/#person`,
-    name: site.name,
+    name: person.name,
+    alternateName: person.alternateName,
     url: `${origin}/`,
-    jobTitle: site.role,
-    description: site.description,
+    jobTitle: person.jobTitle,
+    description: person.summary,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: person.alumniOf },
     sameAs: [site.github, site.linkedin],
     knowsAbout: [
       'Web application development',
@@ -60,6 +65,14 @@ const baseLd = [
     ],
   },
 ];
+if (profilePage) {
+  baseLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: canonical.href,
+    mainEntity: { '@id': `${origin}/#person` },
+  });
+}
 // JSON-LD is data, not script. Escaping "<" keeps it inert inside the tag.
 const ld = [...baseLd, ...jsonLd].map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 ---

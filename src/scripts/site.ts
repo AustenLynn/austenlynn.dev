@@ -1,6 +1,8 @@
 // Page behaviour for the whole site. Everything here is an enhancement:
 // with scripting off, all content is still visible and every link works.
 
+import { measureVitals } from './vitals';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /** Header gets a backdrop once the page is scrolled. */
@@ -152,6 +154,7 @@ spotlight();
 liveRegions();
 story();
 contactForm();
+measureVitals();
 
 // Mark the document so CSS can pause decorative loops for reduced motion
 // changes made while the page is open.

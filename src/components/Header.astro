@@ -22,7 +22,10 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
         <circle cx="8" cy="24" r="2.4" fill="var(--accent-bright)"></circle>
         <circle cx="24" cy="24" r="2.4" fill="var(--accent-bright)"></circle>
       </svg>
-      <span>{site.name}</span>
+      <span class="who">
+        <span>{site.name}</span>
+        <span class="alias">{site.alias} online</span>
+      </span>
     </a>
 
     <nav class="links" aria-label="Main">
@@ -55,20 +58,31 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
             </li>
           ))}
           <li>
-            <a href="/contact/">Start a project</a>
+            <a href="/contact/">Get in touch</a>
           </li>
         </ul>
       </nav>
     </details>
 
     <a class="btn btn--small cta" href="/contact/">
-      Start a project
+      Get in touch
       <Icon name="arrow-right" />
     </a>
   </div>
 </header>
 
 <style>
+  .who {
+    display: grid;
+    line-height: 1.15;
+  }
+  .alias {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--subtle);
+  }
   .site-header {
     position: sticky;
     top: 0;

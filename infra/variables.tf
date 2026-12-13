@@ -81,3 +81,19 @@ locals {
 
   contact_from = var.contact_from != "" ? var.contact_from : var.contact_to
 }
+
+variable "vitals_retention_days" {
+  description = "Days to keep real-user performance samples (stated in the privacy notice)."
+  type        = number
+  default     = 90
+}
+
+variable "vitals_reserved_concurrency" {
+  description = <<-EOT
+    Most vitals requests handled at once; -1 for no cap. AWS refuses a cap
+    that would leave the account under 10 unreserved, so only set one (for
+    example 2) if `aws lambda get-account-settings` shows a limit well above 10.
+  EOT
+  type        = number
+  default     = -1
+}
