@@ -149,7 +149,7 @@ jobs:
       - name: Run
         run: |
           docker run -d --name site -p 8080:8080 site:test
-          for i in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             curl -fsS http://localhost:8080/healthz && exit 0
             sleep 1
           done
@@ -226,7 +226,7 @@ jobs:
 
       - name: Wait for the new version to go live
         run: |
-          for i in $(seq 1 90); do
+          for _ in $(seq 1 90); do
             read -r state next <<<"$(aws lightsail get-container-services --service-name "$SERVICE" \
               --query 'containerServices[0].[state,nextDeployment.state]' --output text)"
             echo "service: $state, next deployment: $next"
