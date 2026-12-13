@@ -1,17 +1,17 @@
-// What hiring teams tend to ask first. Facts only the owner can give are
-// marked TODO(owner); the build refuses to publish them (scripts/check-todos.mjs).
+// What hiring teams tend to ask first. The answers are the owner's own
+// (2026-12-12). No work-authorisation claim: none was given.
 export const faqs = [
   {
-    q: 'When can you start?',
-    a: 'TODO(owner): availability or notice period.',
+    q: 'Are you available full time?',
+    a: 'Yes. I’m available for full-time work.',
   },
   {
     q: 'Where can you work from?',
-    a: 'TODO(owner): Mexico City, remote, hybrid, relocation and travel.',
+    a: 'I’m based in Mexico City and open to hybrid or remote roles.',
   },
   {
-    q: 'Can you work for a company outside Mexico?',
-    a: 'TODO(owner): work authorisation and the contract arrangements you accept.',
+    q: 'What kind of contract are you open to?',
+    a: 'Any type: a permanent role, project-based work or freelance.',
   },
   {
     q: 'Can you work on software that already exists?',

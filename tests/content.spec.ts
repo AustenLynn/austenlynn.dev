@@ -14,12 +14,26 @@ test('no page still pitches freelance work', async ({ page }) => {
   const found: string[] = [];
   for (const path of pages) {
     await page.goto(path);
+    // The FAQ may name freelance as one contract type Miguel accepts; the
+    // rest of the site must not pitch it.
+    await page.locator('.faqs').evaluateAll((els) => els.forEach((el) => el.remove()));
     const text = await page.locator('body').innerText();
     for (const phrase of [/start a project/i, /\bbudget\b/i, /I work alone/i, /freelance/i]) {
       if (phrase.test(text)) found.push(`${path}: ${phrase}`);
     }
   }
   expect(found).toEqual([]);
+});
+
+test("the FAQ gives the owner's answers and claims no work authorisation", async ({ page }) => {
+  await page.goto('/');
+  const faq = page.locator('.faqs');
+  await expect(faq).toContainText('Yes. I’m available for full-time work.');
+  await expect(faq).toContainText('I’m based in Mexico City and open to hybrid or remote roles.');
+  await expect(faq).toContainText('Any type: a permanent role, project-based work or freelance.');
+  await expect(faq).not.toContainText(/authori[sz]|visa|permit/i);
+  const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(ld.join('\n')).toContain('available for full-time work');
 });
 
 test('the home page says who Miguel is and what he is looking for', async ({ page }) => {
